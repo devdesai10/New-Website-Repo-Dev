@@ -1,16 +1,16 @@
 {
-  "name": "Afternoon Workout",
+  "name": "Morning Workout",
   "type": "Workout",
   "sport_type": "Workout",
-  "distance": 1049.7,
-  "moving_time": 1505,
+  "distance": 1524.4,
+  "moving_time": 1939,
   "total_elevation_gain": 0.0,
-  "start_date_local": "2026-11-28T14:45:44Z",
-  "id": 21158318323,
-  "average_speed": 0.697,
-  "max_speed": 2.72,
-  "average_heartrate": 108.0,
-  "max_heartrate": 151.0,
-  "kudos_count": 3,
-  "elapsed_time": 3604
+  "start_date_local": "2026-11-29T08:33:34Z",
+  "id": 21166886645,
+  "average_speed": 0.786,
+  "max_speed": 8.948,
+  "average_heartrate": 111.3,
+  "max_heartrate": 144.0,
+  "kudos_count": 0,
+  "elapsed_time": 3284
 }
