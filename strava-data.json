@@ -1,16 +1,16 @@
 {
-  "name": "Lunch Weight Training",
+  "name": "Leg day 😔",
   "type": "WeightTraining",
   "sport_type": "WeightTraining",
-  "distance": 0.0,
-  "moving_time": 1082,
-  "total_elevation_gain": 0,
-  "start_date_local": "2026-11-29T12:14:40Z",
-  "id": 21169167555,
-  "average_speed": 0.0,
-  "max_speed": 0.0,
-  "average_heartrate": 104.1,
-  "max_heartrate": 130.0,
+  "distance": 3117.5,
+  "moving_time": 1855,
+  "total_elevation_gain": 16.5,
+  "start_date_local": "2026-12-01T05:45:05Z",
+  "id": 21188251297,
+  "average_speed": 1.681,
+  "max_speed": 22.14,
+  "average_heartrate": 98.2,
+  "max_heartrate": 143.0,
   "kudos_count": 2,
-  "elapsed_time": 1082
+  "elapsed_time": 3014
 }
