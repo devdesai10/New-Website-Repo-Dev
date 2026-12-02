@@ -81,6 +81,8 @@
   .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 400; letter-spacing: 0; text-transform: none; transition: color 0.3s; }
   .nav-links a:hover { color: var(--text); }
   .nav-toggle { display: none; background: none; border: none; color: var(--text-muted); font-size: 1.3rem; cursor: pointer; }
+  /* Tighter link spacing between the phone menu breakpoint and 760px, so every link still fits */
+  @media (min-width: 601px) and (max-width: 760px) { .nav-links { gap: 12px; } }
 
   /* Buttons — Apple pill style */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 24px; font-family: var(--sans); font-size: 0.88rem; font-weight: 400; letter-spacing: -0.01em; border-radius: 980px; text-decoration: none; transition: all 0.3s cubic-bezier(0.4,0,0.2,1); cursor: pointer; border: none; box-sizing: border-box; }
@@ -331,6 +333,7 @@
       <li><a href="#experience" class="nav-close-link">Experience</a></li>
       <li><a href="#projects" class="nav-close-link">Projects</a></li>
       <li><a href="#certs" class="nav-close-link">Certifications</a></li>
+      <li><a href="blog.html">Blog</a></li>
       <li><a href="#strava" class="nav-close-link" aria-label="Strava"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg></a></li>
       <li><a href="#contact" class="nav-close-link">Contact</a></li>
       <li><a href="https://docs.google.com/document/d/1sfXfAEByiqKkD9c1fUIVtKffkp7KItv37qcC9-pTcy0/export?format=pdf" download="Devan_Desai_Resume.pdf">Resume</a></li>

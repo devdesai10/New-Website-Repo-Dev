@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<!-- Photo blog. Its look matches index.html: the shared styles (colors, nav, footer) are copied from there, so change both files when you edit those. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devan Desai | Photo Blog</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; script-src 'self' 'nonce-portfolio2025'; connect-src 'self'; base-uri 'self'; form-action 'self';">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d1d1f'/><text x='50%25' y='50%25' dominant-baseline='central' text-anchor='middle' font-family='system-ui,sans-serif' font-size='28' font-weight='600' fill='white'>Dd</text></svg>">
+<script nonce="portfolio2025">
+  // Apply the saved theme before the first paint so dark mode doesn't flash light.
+  // Uses the same storage key as index.html, so the choice carries between pages.
+  (function() {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.setAttribute('data-theme', stored || (prefersDark ? 'dark' : 'light'));
+  })();
+</script>
+<noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+<style>
+  /* ---- Shared with index.html ---- */
+  :root {
+    --bg: #fbfbfd;
+    --bg-elevated: #ffffff;
+    --bg-card: #f5f5f7;
+    --bg-card-hover: hsl(240, 6%, 93%);
+    --border: #d2d2d7;
+    --border-subtle: #e8e8ed;
+    --text: #1d1d1f;
+    --text-secondary: #424245;
+    --text-muted: #6e6e73;
+    --text-dim: #86868b;
+    --accent: #d42b2b;
+    --accent-hover: #e03c3c;
+    --green: #34c759;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif;
+  }
+
+  [data-theme="dark"] {
+    --bg: #000000;
+    --bg-elevated: #1c1c1e;
+    --bg-card: #1c1c1e;
+    --bg-card-hover: #2c2c2e;
+    --border: #38383a;
+    --border-subtle: #2c2c2e;
+    --text: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-muted: #86868b;
+    --text-dim: #6e6e73;
+    --accent: #ef5350;
+    --accent-hover: #f06a68;
+    --green: #30d158;
+  }
+  [data-theme="dark"] nav { background: rgba(0,0,0,0.8); }
+  [data-theme="dark"] footer { background: var(--bg-card); }
+  [data-theme="dark"] ::selection { background: rgba(239, 83, 80, 0.3); }
+  @media (max-width: 600px) {
+    [data-theme="dark"] .nav-links { background: rgba(0,0,0,0.97); }
+    [data-theme="dark"] .nav-links a { color: var(--text); }
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 400; line-height: 1.47059; letter-spacing: -0.022em; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; transition: background-color 0.3s, color 0.3s; }
+  ::selection { background: rgba(212, 43, 43, 0.2); color: var(--text); }
+
+  .container { max-width: 980px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 1; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 48px; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); background: rgba(251,251,253,0.8); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; }
+  nav .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+  .logo { font-size: 1.15rem; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.03em; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.75rem; font-weight: 400; letter-spacing: 0; text-transform: none; transition: color 0.3s; }
+  .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
+  .nav-toggle { display: none; background: none; border: none; color: var(--text-muted); font-size: 1.3rem; cursor: pointer; }
+  /* Tighter link spacing between the phone menu breakpoint and 760px, so every link still fits */
+  @media (min-width: 601px) and (max-width: 760px) { .nav-links { gap: 12px; } }
+
+  .section__label { font-size: 0.8rem; color: var(--accent); letter-spacing: 0; text-transform: none; margin-bottom: 8px; font-weight: 600; }
+
+  footer { border-top: 1px solid var(--border-subtle); padding: 24px 0; background: var(--bg-card); }
+  footer .container { display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.75rem; color: var(--text-dim); }
+  .footer-clock { font-size: 0.75rem; color: var(--text-dim); }
+
+  .theme-toggle { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.1rem; padding: 6px; border-radius: 50%; transition: color 0.3s, background 0.3s; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; }
+  .theme-toggle:hover { color: var(--text); background: var(--bg-card); }
+  .theme-toggle .ri-sun-line { display: none; }
+  [data-theme="dark"] .theme-toggle .ri-sun-line { display: block; }
+  [data-theme="dark"] .theme-toggle .ri-moon-line { display: none; }
+  .theme-toggle--mobile { display: none; }
+
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s cubic-bezier(0.25,0.1,0.25,1), transform 0.8s cubic-bezier(0.25,0.1,0.25,1); }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 600px) {
+    .theme-toggle--mobile { display: flex; }
+    .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(251,251,253,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); flex-direction: column; justify-content: center; align-items: center; gap: 32px; z-index: 200; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 80px 0; height: 100dvh; }
+    .nav-links.open { display: flex; }
+    body.menu-open { overflow: hidden; }
+    .nav-links a { font-size: 1.1rem; color: var(--text); }
+    .nav-toggle { display: block; z-index: 300; }
+  }
+
+  /* ---- Blog only ---- */
+  /* Keeps the footer at the bottom of the screen when there are only a few posts */
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1 0 auto; width: 100%; }
+
+  .blog-header { padding: 148px 0 48px; }
+  .blog-header__title { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.045em; margin-bottom: 16px; }
+  .blog-header__subtitle { font-size: 1.15rem; color: var(--text-secondary); max-width: 520px; line-height: 1.5; letter-spacing: -0.01em; }
+  .text-link { color: var(--accent); text-decoration: none; font-weight: 500; }
+  .text-link:hover { text-decoration: underline; }
+
+  .posts { padding-bottom: 100px; }
+  .post, .posts__empty { padding: 56px 0; border-top: 1px solid var(--border-subtle); }
+  .posts__empty { color: var(--text-muted); font-size: 1.05rem; }
+  .post__date { display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
+  .post__title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.035em; margin-bottom: 12px; }
+  .post__caption { font-size: 1.05rem; line-height: 1.6; color: var(--text-secondary); max-width: 640px; margin-bottom: 28px; }
+  .post__photo { display: block; height: auto; background: var(--bg-card); }
+  /* The first photo of a post runs large; --ar (width / height) keeps tall photos within the screen height */
+  .post__photo--lead { width: min(100%, calc(80vh * var(--ar, 1.5))); border-radius: 18px; }
+  /* Any other photos sit in two columns at their own proportions, so nothing gets cropped */
+  .post__grid { columns: 2; column-gap: 12px; margin-bottom: -12px; }
+  .post__photo--lead + .post__grid { margin-top: 12px; }
+  .post__grid .post__photo { width: 100%; margin-bottom: 12px; break-inside: avoid; border-radius: 12px; }
+
+  @media (max-width: 600px) {
+    .blog-header { padding: 116px 0 32px; }
+    .post, .posts__empty { padding: 40px 0; }
+    .post__grid { columns: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { transform: none; transition: opacity 0.3s ease; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <a href="index.html" class="logo">Devan<span>.</span></a>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <button class="theme-toggle theme-toggle--mobile" id="theme-toggle-mobile" aria-label="Toggle dark mode">
+        <i class="ri-moon-line"></i>
+        <i class="ri-sun-line"></i>
+      </button>
+      <button class="nav-toggle" id="nav-toggle-btn" aria-label="Toggle navigation menu">
+        <i class="ri-menu-line"></i>
+      </button>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html#about">About</a></li>
+      <li><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#projects">Projects</a></li>
+      <li><a href="index.html#certs">Certifications</a></li>
+      <li><a href="blog.html" aria-current="page">Blog</a></li>
+      <li><a href="index.html#strava" aria-label="Strava"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="vertical-align:-2px;"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg></a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+      <li><a href="https://docs.google.com/document/d/1sfXfAEByiqKkD9c1fUIVtKffkp7KItv37qcC9-pTcy0/export?format=pdf" download="Devan_Desai_Resume.pdf">Resume</a></li>
+      <li>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <i class="ri-moon-line"></i>
+          <i class="ri-sun-line"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<header class="blog-header">
+  <div class="container">
+    <p class="section__label reveal">Photography</p>
+    <h1 class="blog-header__title reveal">Photo blog.</h1>
+    <p class="blog-header__subtitle reveal">Graduations, sports, car meets, still life and headshots. More on Instagram at <a class="text-link" href="https://www.instagram.com/devanshotyou/" target="_blank" rel="noopener noreferrer">@devanshotyou</a>.</p>
+  </div>
+</header>
+
+<main class="container">
+  <div class="posts">
+<!--
+  Post template. Newest post goes first. Photos live in blog-photos/.
+  The lead photo needs style="--ar: WIDTH / HEIGHT" (for example 0.8 for 1080 x 1350).
+  Leave out the lead class for two-photo posts so the pair sits side by side.
+
+    <article class="post reveal">
+      <time class="post__date" datetime="2026-05-17">May 17, 2026</time>
+      <h2 class="post__title">Post title</h2>
+      <p class="post__caption">What the shoot was about.</p>
+      <img class="post__photo post__photo--lead" src="blog-photos/2026-05-17-1.jpg" width="1080" height="1350" style="--ar: 0.8" alt="Describe the photo" fetchpriority="high">
+      <div class="post__grid">
+        <img class="post__photo" src="blog-photos/2026-05-17-2.jpg" width="1080" height="1350" alt="Describe the photo" loading="lazy" decoding="async">
+      </div>
+    </article>
+-->
+<!-- POSTS:START -->
+    <p class="posts__empty">The first posts are on the way.</p>
+<!-- POSTS:END -->
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>Copyright &copy; <span id="copyright-year"></span> Devan Desai. All rights reserved.</p>
+    <p class="footer-clock" id="footer-clock"></p>
+    <p>Created by the Chipotle Support Bot (iykyk)</p>
+  </div>
+</footer>
+
+<script nonce="portfolio2025">
+  // Theme toggle
+  function toggleTheme() {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  }
+  ['theme-toggle', 'theme-toggle-mobile'].forEach(function(id) {
+    var button = document.getElementById(id);
+    if (button) { button.addEventListener('click', toggleTheme); }
+  });
+
+  // Mobile nav
+  var navToggle = document.getElementById('nav-toggle-btn');
+  var navLinks = document.getElementById('nav-links');
+  navToggle.addEventListener('click', function() {
+    navLinks.classList.toggle('open');
+    document.body.classList.toggle('menu-open');
+  });
+
+  // Footer year and Eastern Time clock (same format as index.html)
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+  var clockFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true, timeZoneName: 'short' });
+  function updateClock() {
+    var parts = {};
+    clockFormat.formatToParts(new Date()).forEach(function(part) { parts[part.type] = part.value; });
+    var offset = parts.timeZoneName === 'EDT' ? 'GMT-4' : 'GMT-5';
+    document.getElementById('footer-clock').textContent = parts.hour + ':' + parts.minute + ':' + parts.second + ' ' + parts.dayPeriod + ' ' + offset;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // Scroll reveal. Fires once the top of an element is 60px into view, so long posts still trigger.
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry, i) {
+      if (entry.isIntersecting) {
+        setTimeout(function() { entry.target.classList.add('visible'); }, i * 70);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+</script>
+</body>
+</html>
