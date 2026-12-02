@@ -130,15 +130,137 @@
   .post__photo--lead + .post__grid { margin-top: 12px; }
   .post__grid .post__photo { width: 100%; margin-bottom: 12px; break-inside: avoid; border-radius: 12px; }
 
+  /* ---- Blog sections (events, feed, bag, booking) ---- */
+  main > .container { width: 100%; }
+  .blog-section { padding: 64px 0; border-top: 1px solid var(--border-subtle); scroll-margin-top: 64px; }
+  .blog-section__title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin: 4px 0 10px; }
+  .blog-section__intro { color: var(--text-secondary); font-size: 1.05rem; max-width: 620px; line-height: 1.6; margin-bottom: 40px; }
+
+  /* Shared pill button for the blog page (index.html's .btn lives only there) */
+  .blog-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 12px 22px; font-family: var(--sans); font-size: 0.9rem; font-weight: 500; letter-spacing: -0.01em; border-radius: 980px; border: none; cursor: pointer; background: var(--accent); color: #fff; text-decoration: none; transition: background 0.3s ease, transform 0.15s ease-out; }
+  .blog-btn:hover { background: var(--accent-hover); }
+  .blog-btn:active { transform: scale(0.97); }
+  .blog-btn[disabled] { opacity: 0.7; cursor: default; }
+
+  /* Jump chips */
+  .blog-jump { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 0 2px; }
+  .blog-jump a { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); border-radius: 980px; padding: 9px 16px; text-decoration: none; transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease-out; }
+  .blog-jump a:active { transform: scale(0.97); }
+  .blog-jump a i { color: var(--accent); font-size: 1rem; }
+  @media (hover: hover) and (pointer: fine) { .blog-jump a:hover { background: var(--bg-card-hover); color: var(--text); } }
+
+  /* Events timeline */
+  .events { position: relative; }
+  .event-card { position: relative; padding-left: 30px; padding-bottom: 28px; }
+  .event-card:last-child { padding-bottom: 0; }
+  .event-card:not(:last-child)::after { content: ''; position: absolute; left: 0; top: 11px; bottom: -4px; width: 2px; background: var(--border-subtle); }
+  .event-card::before { content: ''; position: absolute; z-index: 1; left: -4px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, var(--bg)); }
+  .event-card__date { font-size: 0.75rem; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; font-variant-numeric: tabular-nums; margin-bottom: 4px; }
+  .event-card__title { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .event-card__meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; }
+  .event-card__meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .event-card__meta i { color: var(--text-dim); }
+  .event-card__blurb { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; max-width: 560px; }
+  .event-card__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+  .event-card__link:hover { text-decoration: underline; }
+  .events__empty { color: var(--text-muted); font-size: 1rem; padding: 8px 0; }
+
+  /* Recent frames feed */
+  .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .feed-item { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg-card); aspect-ratio: 4 / 5; cursor: zoom-in; }
+  .feed-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .feed-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .feed-item__overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 55%); opacity: 0; transition: opacity 0.35s ease; display: flex; align-items: flex-end; padding: 14px; margin: 0; }
+  .feed-item__cap { color: #fff; font-size: 0.82rem; font-weight: 500; }
+  .feed-item__date { color: rgba(255,255,255,0.7); font-size: 0.7rem; margin-top: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .feed-item:hover img { transform: scale(1.04); }
+    .feed-item:hover .feed-item__overlay { opacity: 1; }
+  }
+  .feed__empty { grid-column: 1 / -1; text-align: center; color: var(--text-muted); font-size: 0.95rem; padding: 48px 20px; border: 1px dashed var(--border); border-radius: 16px; }
+  .feed__empty i { font-size: 1.8rem; color: var(--text-dim); display: block; margin-bottom: 10px; }
+  .feed__empty code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--bg-card); padding: 2px 6px; border-radius: 6px; }
+
+  /* Lightbox */
+  .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
+  .lightbox.open { opacity: 1; visibility: visible; }
+  .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; border-radius: 10px; transform: scale(0.96); transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+  .lightbox.open img { transform: scale(1); }
+  .lightbox__close { position: absolute; top: 16px; right: 18px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s ease, transform 0.15s ease-out; }
+  .lightbox__close:hover { background: rgba(255,255,255,0.2); }
+  .lightbox__close:active { transform: scale(0.94); }
+
+  /* What's in my bag */
+  .bag-list { display: flex; flex-direction: column; gap: 16px; }
+  .bag-card { display: grid; grid-template-columns: minmax(200px, 32%) 1fr; background: var(--bg-card); border-radius: 20px; overflow: hidden; transition: background 0.35s ease, transform 0.35s ease; }
+  .bag-card__mark { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 28px 30px; border-right: 1px solid var(--border-subtle); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent); }
+  .bag-card__icon { font-size: 2rem; color: var(--accent); line-height: 1; }
+  .bag-card__brand { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); }
+  .bag-card__model { font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  .bag-card__type { font-size: 0.72rem; font-weight: 500; color: var(--text-dim); }
+  .bag-card__info { padding: 28px 30px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+  .bag-card__desc { color: var(--text-secondary); font-size: 0.92rem; line-height: 1.6; }
+  .bag-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 26px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+  .bag-specs dt { font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 3px; }
+  .bag-specs dd { font-size: 0.9rem; font-weight: 600; letter-spacing: -0.01em; }
+  /* Status badge (Current / Retired) + retired de-emphasis */
+  .bag-card__badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); background: color-mix(in srgb, var(--text) 7%, transparent); border: 1px solid var(--border-subtle); border-radius: 980px; padding: 5px 10px; }
+  .bag-card__badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--text-dim); }
+  .bag-card__badge--current { color: var(--text-secondary); }
+  .bag-card__badge--current::before { background: var(--green); }
+  .bag-card--retired .bag-card__mark { background: linear-gradient(135deg, color-mix(in srgb, var(--text) 5%, transparent), transparent); }
+  .bag-card--retired .bag-card__icon { color: var(--text-dim); }
+  .bag-card--retired .bag-card__model { color: var(--text-secondary); }
+  /* Lenses paired with a body */
+  .bag-lenses { padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+  .bag-lenses__label { display: block; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 10px; }
+  .bag-lenses__list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bag-lens { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 980px; padding: 6px 13px; }
+  .bag-lens i { color: var(--text-dim); font-size: 0.9rem; }
+  @media (hover: hover) and (pointer: fine) { .bag-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); } }
+
+  /* Booking */
+  .book { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+  .book__form { display: grid; gap: 16px; }
+  .book__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 0.75rem; font-weight: 600; color: var(--text-secondary); letter-spacing: -0.01em; }
+  .field input, .field select, .field textarea { font-family: var(--sans); font-size: 0.92rem; color: var(--text); background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; width: 100%; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+  .field textarea { resize: vertical; min-height: 110px; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent); }
+  .book__note { font-size: 0.78rem; color: var(--text-dim); display: inline-flex; align-items: center; gap: 7px; }
+  .book__note i { color: var(--green); }
+  .book__aside { background: var(--bg-card); border-radius: 20px; padding: 28px; }
+  .book__aside h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .book__aside p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 18px; }
+  .book__links { display: flex; flex-direction: column; gap: 10px; }
+  .book__link { display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-size: 0.9rem; font-weight: 500; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px 14px; transition: border-color 0.25s ease, transform 0.15s ease-out; }
+  .book__link:hover { border-color: var(--accent); }
+  .book__link:active { transform: scale(0.98); }
+  .book__link i { color: var(--accent); font-size: 1.1rem; }
+  @media (max-width: 780px) { .book { grid-template-columns: 1fr; gap: 28px; } }
+
+  @media (max-width: 700px) {
+    .feed-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  }
+  @media (max-width: 720px) {
+    .bag-card { grid-template-columns: 1fr; }
+    .bag-card__mark { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+  }
+  @media (max-width: 520px) { .book__row { grid-template-columns: 1fr; } }
+
   @media (max-width: 600px) {
     .blog-header { padding: 116px 0 32px; }
     .post, .posts__empty { padding: 40px 0; }
     .post__grid { columns: 1; }
+    .blog-section { padding: 48px 0; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { transform: none; transition: opacity 0.3s ease; }
+    .feed-item img, .lightbox img, .bag-card, .blog-jump a, .blog-btn, .book__link, .lightbox__close { transition: opacity 0.2s ease !important; }
+    .lightbox img { transform: none !important; }
   }
 </style>
 </head>
@@ -183,8 +305,42 @@
   </div>
 </header>
 
-<main class="container">
-  <div class="posts">
+<main>
+  <div class="container">
+    <nav class="blog-jump reveal" aria-label="Blog sections">
+      <a href="#events"><i class="ri-calendar-event-line"></i> Upcoming meets</a>
+      <a href="#posts"><i class="ri-image-2-line"></i> Posts</a>
+      <a href="#feed"><i class="ri-gallery-line"></i> Recent frames</a>
+      <a href="#bag"><i class="ri-camera-line"></i> In my bag</a>
+      <a href="#book"><i class="ri-mail-send-line"></i> Book a shoot</a>
+    </nav>
+  </div>
+
+  <!-- Upcoming car meets -->
+  <section id="events" class="blog-section">
+    <div class="container">
+      <p class="section__label reveal">Calendar</p>
+      <h2 class="blog-section__title reveal">Upcoming car meets.</h2>
+      <p class="blog-section__intro reveal">Where I'll be shooting next. Come say hi, or <a class="text-link" href="#book">book me for your meet</a>.</p>
+<!--
+  Meets load from events.json, soonest first; past dates drop off on their own.
+  Each entry: { "date": "2027-03-14", "time": "8-11 AM", "title": "Cars & Coffee",
+                "location": "Jackson, NJ", "tag": "Cars & Coffee",
+                "blurb": "Short description.", "url": "https://..." }
+  Only "date" (YYYY-MM-DD) is required; time, tag, blurb and url are optional.
+-->
+      <div class="events" id="events-list">
+        <p class="events__empty">Loading the calendar&hellip;</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Posts -->
+  <section id="posts" class="blog-section">
+    <div class="container">
+      <p class="section__label reveal">Latest</p>
+      <h2 class="blog-section__title reveal">Recent posts.</h2>
+      <div class="posts">
 <!--
   Post template. Newest post goes first. Photos live in blog-photos/.
   The lead photo needs style="--ar: WIDTH / HEIGHT" (for example 0.8 for 1080 x 1350).
@@ -201,10 +357,193 @@
     </article>
 -->
 <!-- POSTS:START -->
-    <p class="posts__empty">In Progress.</p>
+        <p class="posts__empty">In Progress.</p>
 <!-- POSTS:END -->
-  </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recent frames feed -->
+  <section id="feed" class="blog-section">
+    <div class="container">
+      <p class="section__label reveal">Gallery</p>
+      <h2 class="blog-section__title reveal">Recent frames.</h2>
+      <p class="blog-section__intro reveal">A rolling feed of shots straight from recent meets and sessions.</p>
+<!--
+  Photos load from photos.json (newest first — add new entries at the top).
+  Drop the image file in blog-photos/, then add an entry:
+    { "src": "blog-photos/2027-03-14-gtr.jpg", "alt": "Silver GT-R at dusk",
+      "caption": "Dusk pull-up", "date": "Mar 2027" }
+  Images must live in this repo (the blog's security policy blocks off-site images).
+-->
+      <div class="feed-grid" id="feed-grid">
+        <div class="feed__empty"><i class="ri-camera-line"></i>Loading recent frames&hellip;</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's in my bag -->
+  <section id="bag" class="blog-section">
+    <div class="container">
+      <p class="section__label reveal">Gear</p>
+      <h2 class="blog-section__title reveal">What's in my bag.</h2>
+      <p class="blog-section__intro reveal">The bodies I carry to every meet.</p>
+      <div class="bag-list">
+        <article class="bag-card reveal">
+          <div class="bag-card__mark">
+            <span class="bag-card__badge bag-card__badge--current">Current</span>
+            <i class="ri-camera-line bag-card__icon" aria-hidden="true"></i>
+            <div class="bag-card__brand">Sony</div>
+            <h3 class="bag-card__model">&alpha;7 II</h3>
+            <div class="bag-card__type">Full-frame Mirrorless</div>
+          </div>
+          <div class="bag-card__info">
+            <p class="bag-card__desc">My main body now &mdash; a full-frame step up with 5-axis in-body stabilization. The larger sensor pulls cleaner low-light frames at night meets and holds richer color depth than my APS-C bodies.</p>
+            <dl class="bag-specs">
+              <div><dt>Sensor</dt><dd>24.3 MP full-frame</dd></div>
+              <div><dt>ISO</dt><dd>100 &ndash; 25,600</dd></div>
+              <div><dt>Stabilization</dt><dd>5-axis in-body</dd></div>
+              <div><dt>Autofocus</dt><dd>117-point hybrid AF</dd></div>
+            </dl>
+            <div class="bag-lenses">
+              <span class="bag-lenses__label">Lenses</span>
+              <div class="bag-lenses__list">
+                <span class="bag-lens"><i class="ri-camera-lens-line" aria-hidden="true"></i>Sony 28&ndash;70mm</span>
+                <span class="bag-lens"><i class="ri-camera-lens-line" aria-hidden="true"></i>Tamron 28&ndash;200mm</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bag-card reveal">
+          <div class="bag-card__mark">
+            <i class="ri-camera-lens-line bag-card__icon" aria-hidden="true"></i>
+            <div class="bag-card__brand">Canon</div>
+            <h3 class="bag-card__model">EOS Rebel T8i</h3>
+            <div class="bag-card__type">APS-C DSLR</div>
+          </div>
+          <div class="bag-card__info">
+            <p class="bag-card__desc">Modern entry-level DSLR with a DIGIC 8 processor and Dual Pixel AF. Handles both 24 MP stills and 4K video without breaking a sweat.</p>
+            <dl class="bag-specs">
+              <div><dt>Sensor</dt><dd>24.1 MP APS-C</dd></div>
+              <div><dt>ISO</dt><dd>100 &ndash; 25,600</dd></div>
+              <div><dt>Video</dt><dd>4K UHD 24p</dd></div>
+              <div><dt>Autofocus</dt><dd>45-point all cross-type</dd></div>
+            </dl>
+            <div class="bag-lenses">
+              <span class="bag-lenses__label">Lenses</span>
+              <div class="bag-lenses__list">
+                <span class="bag-lens"><i class="ri-camera-lens-line" aria-hidden="true"></i>Canon 50mm</span>
+                <span class="bag-lens"><i class="ri-camera-lens-line" aria-hidden="true"></i>Canon 18&ndash;55mm</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bag-card bag-card--retired reveal">
+          <div class="bag-card__mark">
+            <span class="bag-card__badge">Retired</span>
+            <i class="ri-camera-line bag-card__icon" aria-hidden="true"></i>
+            <div class="bag-card__brand">Sony</div>
+            <h3 class="bag-card__model">&alpha;6000</h3>
+            <div class="bag-card__type">APS-C Mirrorless</div>
+          </div>
+          <div class="bag-card__info">
+            <p class="bag-card__desc">Was my everyday go-to &mdash; compact, lightweight APS-C mirrorless with fast hybrid autofocus and a snappy burst mode. Not in the bag anymore now that the &alpha;7 II carries the load.</p>
+            <dl class="bag-specs">
+              <div><dt>Sensor</dt><dd>24.3 MP APS-C</dd></div>
+              <div><dt>ISO</dt><dd>100 &ndash; 25,600</dd></div>
+              <div><dt>Burst</dt><dd>11 fps</dd></div>
+              <div><dt>Autofocus</dt><dd>179 PDAF points</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="bag-card bag-card--retired reveal">
+          <div class="bag-card__mark">
+            <span class="bag-card__badge">Retired</span>
+            <i class="ri-camera-lens-line bag-card__icon" aria-hidden="true"></i>
+            <div class="bag-card__brand">Canon</div>
+            <h3 class="bag-card__model">EOS Rebel T2i</h3>
+            <div class="bag-card__type">APS-C DSLR</div>
+          </div>
+          <div class="bag-card__info">
+            <p class="bag-card__desc">The workhorse that started it all &mdash; an 18 MP classic DSLR that still produces clean, punchy frames. Not used anymore, but it earned its keep.</p>
+            <dl class="bag-specs">
+              <div><dt>Sensor</dt><dd>18 MP APS-C</dd></div>
+              <div><dt>ISO</dt><dd>100 &ndash; 6,400 (ext. 12,800)</dd></div>
+              <div><dt>Video</dt><dd>1080p HD</dd></div>
+              <div><dt>Burst</dt><dd>3.7 fps</dd></div>
+            </dl>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book a shoot -->
+  <section id="book" class="blog-section">
+    <div class="container">
+      <p class="section__label reveal">Bookings</p>
+      <h2 class="blog-section__title reveal">Book a shoot.</h2>
+      <p class="blog-section__intro reveal">Car feature, meet coverage, graduation, sports or headshots &mdash; tell me what you need and I'll get back to you.</p>
+      <div class="book reveal">
+        <form class="book__form" id="book-form" novalidate>
+          <div class="book__row">
+            <div class="field">
+              <label for="bk-name">Name</label>
+              <input id="bk-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="bk-email">Email</label>
+              <input id="bk-email" name="email" type="email" autocomplete="email" required>
+            </div>
+          </div>
+          <div class="book__row">
+            <div class="field">
+              <label for="bk-type">Shoot type</label>
+              <select id="bk-type" name="type">
+                <option>Car feature</option>
+                <option>Car meet coverage</option>
+                <option>Graduation</option>
+                <option>Sports / action</option>
+                <option>Headshots</option>
+                <option>Still life</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bk-date">Preferred date</label>
+              <input id="bk-date" name="date" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="bk-details">Details</label>
+            <textarea id="bk-details" name="details" placeholder="Car(s), location, vibe, timing&hellip;"></textarea>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+            <button type="submit" class="blog-btn"><i class="ri-send-plane-line"></i> Send booking request</button>
+            <span class="book__note" id="book-status"><i class="ri-shield-check-line"></i> Opens your email app &mdash; nothing is stored on this site.</span>
+          </div>
+        </form>
+        <aside class="book__aside">
+          <h3>Prefer to reach out directly?</h3>
+          <p>DMs are open, or email me and I'll reply within a day or two.</p>
+          <div class="book__links">
+            <a class="book__link" id="book-email" href="#"><i class="ri-mail-line"></i> Email me</a>
+            <a class="book__link" href="https://www.instagram.com/devanshotyou/" target="_blank" rel="noopener noreferrer"><i class="ri-instagram-line"></i> @devanshotyou</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 </main>
+
+<!-- Lightbox for the recent-frames feed -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox__close" type="button" aria-label="Close photo"><i class="ri-close-line"></i></button>
+  <img id="lightbox-img" src="" alt="">
+</div>
 
 <footer>
   <div class="container">
@@ -256,6 +595,192 @@
     });
   }, { rootMargin: '0px 0px -60px 0px' });
   document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+
+  // ---- Shared helpers for data-driven sections ----
+  // Escape values before they go into innerHTML (data is same-origin, but escape at the boundary anyway).
+  function escHtml(value) {
+    return String(value == null ? '' : value)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  // Only allow http(s) links from data files — blocks javascript: and other schemes.
+  function safeHttpUrl(url) {
+    if (!url) return '';
+    try {
+      var u = new URL(url, window.location.href);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (e) { return ''; }
+  }
+  // Observe freshly injected .reveal nodes with the existing scroll-reveal observer.
+  function revealWithin(container) {
+    container.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+  }
+
+  // ---- Upcoming car meets (events.json) ----
+  (function() {
+    var wrap = document.getElementById('events-list');
+    if (!wrap) return;
+    var EMPTY = '<p class="events__empty">No meets on the calendar right now &mdash; check back soon.</p>';
+
+    function formatDate(iso) {
+      var d = new Date(iso + 'T00:00:00');
+      if (isNaN(d.getTime())) return escHtml(iso);
+      return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function render(events) {
+      var today = new Date();
+      today.setHours(0, 0, 0, 0);
+      var list = (Array.isArray(events) ? events : [])
+        .filter(function(e) {
+          if (!e || !e.date) return false;
+          var d = new Date(e.date + 'T00:00:00');
+          return !isNaN(d.getTime()) && d >= today;
+        })
+        .sort(function(a, b) { return new Date(a.date) - new Date(b.date); });
+
+      if (!list.length) { wrap.innerHTML = EMPTY; return; }
+
+      var html = '';
+      list.forEach(function(e) {
+        var url = safeHttpUrl(e.url);
+        html += '<div class="event-card reveal">';
+        html += '<div class="event-card__date">' + formatDate(e.date) + (e.time ? ' &middot; ' + escHtml(e.time) : '') + '</div>';
+        html += '<h3 class="event-card__title">' + escHtml(e.title || 'Untitled meet') + '</h3>';
+        if (e.location || e.tag) {
+          html += '<div class="event-card__meta">';
+          if (e.location) html += '<span><i class="ri-map-pin-line" aria-hidden="true"></i>' + escHtml(e.location) + '</span>';
+          if (e.tag) html += '<span><i class="ri-car-line" aria-hidden="true"></i>' + escHtml(e.tag) + '</span>';
+          html += '</div>';
+        }
+        if (e.blurb) html += '<p class="event-card__blurb">' + escHtml(e.blurb) + '</p>';
+        if (url) html += '<a class="event-card__link" href="' + escHtml(url) + '" target="_blank" rel="noopener noreferrer">Details <i class="ri-arrow-right-up-line" aria-hidden="true"></i></a>';
+        html += '</div>';
+      });
+      wrap.innerHTML = html;
+      revealWithin(wrap);
+    }
+
+    fetch('events.json?v=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(render)
+      .catch(function() { wrap.innerHTML = EMPTY; });
+  })();
+
+  // ---- Recent frames feed (photos.json) + lightbox ----
+  (function() {
+    var grid = document.getElementById('feed-grid');
+    if (!grid) return;
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightbox-img');
+    var lightboxClose = lightbox ? lightbox.querySelector('.lightbox__close') : null;
+    var EMPTY = '<div class="feed__empty"><i class="ri-camera-line" aria-hidden="true"></i>Latest frames land here. Add shots to <code>photos.json</code>.</div>';
+
+    function openLightbox(src, alt) {
+      if (!lightbox) return;
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('menu-open');
+    }
+    function closeLightbox() {
+      if (!lightbox) return;
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('menu-open');
+      lightboxImg.src = '';
+    }
+
+    function render(photos) {
+      var list = (Array.isArray(photos) ? photos : []).filter(function(p) { return p && p.src; });
+      if (!list.length) { grid.innerHTML = EMPTY; return; }
+
+      var html = '';
+      list.forEach(function(p) {
+        var alt = p.alt || p.caption || 'Photo';
+        var label = p.caption || p.alt || 'View photo';
+        html += '<figure class="feed-item" data-full="' + escHtml(p.src) + '" data-alt="' + escHtml(alt) + '" tabindex="0" role="button" aria-label="' + escHtml(label) + '">';
+        html += '<img src="' + escHtml(p.src) + '" alt="' + escHtml(alt) + '" loading="lazy" decoding="async"' +
+                (p.width ? ' width="' + escHtml(p.width) + '"' : '') +
+                (p.height ? ' height="' + escHtml(p.height) + '"' : '') + '>';
+        var date = p.date || p.meta;
+        if (p.caption || date) {
+          html += '<figcaption class="feed-item__overlay"><div>';
+          if (p.caption) html += '<div class="feed-item__cap">' + escHtml(p.caption) + '</div>';
+          if (date) html += '<div class="feed-item__date">' + escHtml(date) + '</div>';
+          html += '</div></figcaption>';
+        }
+        html += '</figure>';
+      });
+      grid.innerHTML = html;
+
+      grid.querySelectorAll('.feed-item').forEach(function(item) {
+        function go() { openLightbox(item.getAttribute('data-full'), item.getAttribute('data-alt')); }
+        item.addEventListener('click', go);
+        item.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
+        });
+      });
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener('click', function(ev) {
+        if (ev.target === lightbox || (lightboxClose && (ev.target === lightboxClose || lightboxClose.contains(ev.target)))) {
+          closeLightbox();
+        }
+      });
+      document.addEventListener('keydown', function(ev) {
+        if (ev.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+      });
+    }
+
+    fetch('photos.json?v=' + Date.now())
+      .then(function(res) { return res.json(); })
+      .then(render)
+      .catch(function() { grid.innerHTML = EMPTY; });
+  })();
+
+  // ---- Booking form -> pre-filled email (no backend; nothing is stored or sent from the page) ----
+  (function() {
+    var form = document.getElementById('book-form');
+    if (!form) return;
+    var status = document.getElementById('book-status');
+
+    // Assemble the address at runtime (same anti-scraping approach as the home page).
+    function address() {
+      var parts = ['devan', 'desai10', 'gmail', 'com'];
+      return parts[0] + '.' + parts[1] + '@' + parts[2] + '.' + parts[3];
+    }
+
+    form.addEventListener('submit', function(ev) {
+      ev.preventDefault();
+      var el = form.elements;
+      var type = el.type.value;
+      var subject = 'Shoot booking' + (type ? ' \u2014 ' + type : '');
+      var body = [
+        'Name: ' + el.name.value.trim(),
+        'Email: ' + el.email.value.trim(),
+        'Shoot type: ' + (type || '-'),
+        'Preferred date: ' + (el.date.value || '-'),
+        '',
+        'Details:',
+        el.details.value.trim() || '-'
+      ].join('\n');
+      window.location.href = 'mailto:' + address() +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+      if (status) status.innerHTML = '<i class="ri-mail-send-line" aria-hidden="true"></i> Opening your email app\u2026';
+    });
+
+    var emailLink = document.getElementById('book-email');
+    if (emailLink) {
+      emailLink.addEventListener('click', function(ev) {
+        ev.preventDefault();
+        window.location.href = 'mailto:' + address();
+      });
+    }
+  })();
 </script>
 </body>
 </html>
