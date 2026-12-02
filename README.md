@@ -12,13 +12,7 @@ Reasons for changes
 - needed to do something/ got bored
 - gave me something to improve and use Kiro IDE for testing
 - Got bored of last project / needed something new to do
-
-# Asked Kiro IDE to create a README file, all the below is AI Slop
-
-# Devan Desai - Portfolio
-
-Personal portfolio website showcasing my experience, projects, and skills as a Cloud Support Associate at AWS.
-
+  
 ## About
 
 This is a single-page portfolio website built with HTML, CSS, and vanilla JavaScript. It features a modern, dark-themed design with smooth animations and responsive layout.
@@ -42,6 +36,15 @@ This is a single-page portfolio website built with HTML, CSS, and vanilla JavaSc
 - **Certifications**: AWS and other professional certifications
 - **Projects**: Portfolio of completed projects
 - **Contact**: Links to LinkedIn, GitHub, and resume
+
+Recent Updates:
+- Created a blog page
+- This page will host most of my photography as well as a way to stay in touch with me
+
+- **Upcoming Events**: going to try to make a point of updating this to show what events Ill be at
+- **Feed**: This section will have hand picked photos that I have taken so that everything is all consise
+- **Whats In My Bag**: Shows the cameras that I have used as well as the lenses that I use
+- **A Contact Me**: This section is mainly for if you would like to get in touch with me and talk about setting up a session
 
 ## Technologies Used
 
