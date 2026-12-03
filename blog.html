@@ -66,7 +66,8 @@
   body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 400; line-height: 1.47059; letter-spacing: -0.022em; overflow-x: hidden; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; transition: background-color 0.3s, color 0.3s; }
   ::selection { background: rgba(212, 43, 43, 0.2); color: var(--text); }
 
-  .container { max-width: 980px; margin: 0 auto; padding: 0 22px; position: relative; z-index: 1; }
+  /* Unlike the home page (980px column), the blog runs the full width of the screen, up to 2560px on ultrawide monitors */
+  .container { max-width: 2560px; margin: 0 auto; padding: 0 clamp(22px, 4vw, 64px); position: relative; z-index: 1; }
 
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 48px; backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); background: rgba(251,251,253,0.8); border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; }
   nav .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
@@ -128,6 +129,19 @@
   .post__grid { columns: 2; column-gap: 12px; margin-bottom: -12px; }
   .post__photo--lead + .post__grid { margin-top: 12px; }
   .post__grid .post__photo { width: 100%; margin-bottom: 12px; break-inside: avoid; border-radius: 12px; }
+  /* Above 600px a script arranges the photos in rows that fill the width (see "Post photos" in the script) */
+  .post__grid.is-justified { columns: auto; display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 0; }
+  .post__grid.is-justified .post__photo { flex: none; margin-bottom: 0; }
+  /* Wide screens: the title and caption sit beside the lead photo, and the other photos run the full width below */
+  .post { container-type: inline-size; }
+  @media (min-width: 1100px) {
+    .post { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(32px, 3vw, 56px); align-items: start; }
+    .post__head { grid-column: 1; grid-row: 1; }
+    .post__head .post__caption { margin-bottom: 0; }
+    .post > .post__photo--lead { grid-column: 2; grid-row: 1; width: min(64cqw, calc(80vh * var(--ar, 1.5))); }
+    .post > .post__grid, .post > .post__more { grid-column: 1 / -1; }
+    .post__head + .post__grid { margin-top: 28px; }
+  }
   /* Long shoots fold their extra photos behind "Show all"; lazy images inside only load once it's opened */
   .post__more { margin-top: 20px; }
   .post__more > summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; user-select: none; -webkit-user-select: none; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); border-radius: 980px; padding: 10px 14px 10px 18px; transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease-out; }
@@ -193,7 +207,7 @@
   .events__empty { color: var(--text-muted); font-size: 1rem; padding: 8px 0; }
 
   /* Recent frames feed */
-  .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
   /* Space between the feed and the older posts under it */
   .feed-grid + .posts { margin-top: 48px; }
   .feed-item { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg-card); aspect-ratio: 4 / 5; cursor: zoom-in; }
@@ -220,7 +234,7 @@
   .lightbox__close:active { transform: scale(0.94); }
 
   /* What's in my bag */
-  .bag-list { display: flex; flex-direction: column; gap: 16px; }
+  .bag-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); gap: 16px; }
   .bag-card { display: grid; grid-template-columns: minmax(200px, 32%) 1fr; background: var(--bg-card); border-radius: 20px; overflow: hidden; transition: background 0.35s ease, transform 0.35s ease; }
   .bag-card__mark { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 28px 30px; border-right: 1px solid var(--border-subtle); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 7%, transparent), transparent); }
   .bag-card__icon { font-size: 2rem; color: var(--accent); line-height: 1; }
@@ -249,7 +263,7 @@
   @media (hover: hover) and (pointer: fine) { .bag-card:hover { background: var(--bg-card-hover); transform: translateY(-3px); } }
 
   /* Booking */
-  .book { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; }
+  .book { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: start; max-width: 1240px; }
   .book__form { display: grid; gap: 16px; }
   .book__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
@@ -385,9 +399,11 @@
   For long shoots, show the lead plus four photos and put the rest in the details block.
 
     <article class="post reveal">
-      <p class="post__date"><time datetime="2026-05-17">May 17, 2026</time> &middot; Sony &alpha;7 II</p>
-      <h3 class="post__title">Post title</h3>
-      <p class="post__caption">What the shoot was about.</p>
+      <div class="post__head">
+        <p class="post__date"><time datetime="2026-05-17">May 17, 2026</time> &middot; Sony &alpha;7 II</p>
+        <h3 class="post__title">Post title</h3>
+        <p class="post__caption">What the shoot was about.</p>
+      </div>
       <img class="post__photo post__photo--lead" src="blog-photos/2026-05-17-gtr-01.jpg" width="1600" height="1067" style="--ar: 1.5" alt="Describe the photo" loading="lazy" decoding="async">
       <div class="post__grid">
         <img class="post__photo" src="blog-photos/2026-05-17-gtr-02.jpg" width="1067" height="1600" alt="Describe the photo" loading="lazy" decoding="async">
@@ -402,9 +418,11 @@
 -->
 <!-- POSTS:START -->
         <article class="post reveal">
-          <p class="post__date"><time datetime="2026-08-29">Aug 29, 2026</time> &middot; Sony &alpha;7 II</p>
-          <h3 class="post__title">Grey M3, a white RX-7, and a white BRZ</h3>
-          <p class="post__caption">Early morning light on a grey BMW M3, white Mazda RX-7, and a white Subaru BRZ.</p>
+          <div class="post__head">
+            <p class="post__date"><time datetime="2026-08-29">Aug 29, 2026</time> &middot; Sony &alpha;7 II</p>
+            <h3 class="post__title">Grey M3, a white RX-7, and a white BRZ</h3>
+            <p class="post__caption">Early morning light on a grey BMW M3, white Mazda RX-7, and a white Subaru BRZ.</p>
+          </div>
           <img class="post__photo post__photo--lead" src="blog-photos/2026-08-29-m3-rx7-03.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="Front end of the grey BMW M3" loading="lazy" decoding="async">
           <div class="post__grid">
             <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-01.jpg" width="1600" height="1067" alt="Grey BMW M3, side profile" loading="lazy" decoding="async">
@@ -440,9 +458,11 @@
 <!-- Older posts, newest first. When a new post goes in Recent posts, move the one it replaces to the top of this list. -->
 <!-- GALLERY:START -->
         <article class="post reveal">
-          <p class="post__date"><time datetime="2026-08-21">Aug 21, 2026</time> &middot; Sony &alpha;7 II</p>
-          <h3 class="post__title">RWB Porsche at sunset</h3>
-          <p class="post__caption">An RWB Porsche in Rothmans livery, parked by a white dome as the sky turned pink.</p>
+          <div class="post__head">
+            <p class="post__date"><time datetime="2026-08-21">Aug 21, 2026</time> &middot; Sony &alpha;7 II</p>
+            <h3 class="post__title">RWB Porsche at sunset</h3>
+            <p class="post__caption">An RWB Porsche in Rothmans livery, parked by a white dome as the sky turned pink.</p>
+          </div>
           <img class="post__photo post__photo--lead" src="blog-photos/2026-08-21-rwb-porsche-17.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="RWB Porsche, front three-quarter view, under a pink sunset sky" loading="lazy" decoding="async">
           <div class="post__grid">
             <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-07.jpg" width="1600" height="1067" alt="RWB Porsche side profile in Rothmans livery" loading="lazy" decoding="async">
@@ -471,9 +491,11 @@
         </article>
 
         <article class="post reveal">
-          <p class="post__date"><time datetime="2026-06-27">Jun 27, 2026</time> &middot; Sony &alpha;7 II</p>
-          <h3 class="post__title">Datsun Z and Lexus GS on a wet morning</h3>
-          <p class="post__caption">Two silver cars on a wet, grey morning: a Datsun Z and a Lexus GS.</p>
+          <div class="post__head">
+            <p class="post__date"><time datetime="2026-06-27">Jun 27, 2026</time> &middot; Sony &alpha;7 II</p>
+            <h3 class="post__title">Datsun Z and Lexus GS on a wet morning</h3>
+            <p class="post__caption">Two silver cars on a wet, grey morning: a Datsun Z and a Lexus GS.</p>
+          </div>
           <img class="post__photo post__photo--lead" src="blog-photos/2026-06-27-datsun-lexus-01.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="Silver Datsun Z, front three-quarter view, beside a red car" loading="lazy" decoding="async">
           <div class="post__grid">
             <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-03.jpg" width="1600" height="1067" alt="Front end of the silver Datsun Z, beaded with water" loading="lazy" decoding="async">
@@ -497,9 +519,11 @@
         </article>
 
         <article class="post reveal">
-          <p class="post__date"><time datetime="2026-04-19">Apr 19, 2026</time> &middot; Sony &alpha;6000</p>
-          <h3 class="post__title">Classic BMWs and an Audi R8</h3>
-          <p class="post__caption">Show day under the grandstands: a teal BMW E30, a classic BMW race car in FCP Euro livery, and a white Audi R8.</p>
+          <div class="post__head">
+            <p class="post__date"><time datetime="2026-04-19">Apr 19, 2026</time> &middot; Sony &alpha;6000</p>
+            <h3 class="post__title">Classic BMWs and an Audi R8</h3>
+            <p class="post__caption">Show day under the grandstands: a teal BMW E30, a classic BMW race car in FCP Euro livery, and a white Audi R8.</p>
+          </div>
           <img class="post__photo post__photo--lead" src="blog-photos/2026-04-19-bmw-r8-01.jpg" width="1600" height="1069" style="--ar: 1.4967" alt="Teal BMW E30, side profile, in front of the grandstands" loading="lazy" decoding="async">
           <div class="post__grid">
             <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-10.jpg" width="1550" height="1036" alt="Classic BMW race car, front three-quarter view, with vendor tents behind it" loading="lazy" decoding="async">
@@ -528,9 +552,11 @@
         </article>
 
         <article class="post reveal">
-          <p class="post__date"><time datetime="2026-04-12">Apr 12, 2026</time> &middot; Sony &alpha;6000</p>
-          <h3 class="post__title">Blue M3 and a Lexus GS</h3>
-          <p class="post__caption">A blue BMW M3 on gold wheels and a silver Lexus GS on polished ones.</p>
+          <div class="post__head">
+            <p class="post__date"><time datetime="2026-04-12">Apr 12, 2026</time> &middot; Sony &alpha;6000</p>
+            <h3 class="post__title">Blue M3 and a Lexus GS</h3>
+            <p class="post__caption">A blue BMW M3 on gold wheels and a silver Lexus GS on polished ones.</p>
+          </div>
           <img class="post__photo post__photo--lead" src="blog-photos/2026-04-12-m3-lexus-06.jpg" width="1600" height="1069" style="--ar: 1.4967" alt="Blue BMW M3, front three-quarter view" loading="lazy" decoding="async">
           <div class="post__grid">
             <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-02.jpg" width="1576" height="1053" alt="Blue BMW M3, head-on" loading="lazy" decoding="async">
@@ -553,9 +579,11 @@
         </article>
 
         <article class="post reveal">
-          <p class="post__date"><time datetime="2025-11-23">Nov 23, 2025</time> &middot; Sony &alpha;6000</p>
-          <h3 class="post__title">Green 350Z</h3>
-          <p class="post__caption">A green Nissan 350Z under a grey November sky.</p>
+          <div class="post__head">
+            <p class="post__date"><time datetime="2025-11-23">Nov 23, 2025</time> &middot; Sony &alpha;6000</p>
+            <h3 class="post__title">Green 350Z</h3>
+            <p class="post__caption">A green Nissan 350Z under a grey November sky.</p>
+          </div>
           <div class="post__grid">
             <img class="post__photo" src="blog-photos/2025-11-23-350z-01.jpg" width="1069" height="1600" alt="Green Nissan 350Z from the front" loading="lazy" decoding="async">
             <img class="post__photo" src="blog-photos/2025-11-23-350z-02.jpg" width="1069" height="1600" alt="Another front view of the green Nissan 350Z" loading="lazy" decoding="async">
@@ -563,9 +591,11 @@
         </article>
 
         <article class="post reveal">
-          <p class="post__date"><time datetime="2025-07-19">Jul 19, 2025</time> &middot; Sony &alpha;6000</p>
-          <h3 class="post__title">Honda Civic and a blue BMW</h3>
-          <p class="post__caption">A black Honda Civic with orange accents and a blue BMW on a summer evening.</p>
+          <div class="post__head">
+            <p class="post__date"><time datetime="2025-07-19">Jul 19, 2025</time> &middot; Sony &alpha;6000</p>
+            <h3 class="post__title">Honda Civic and a blue BMW</h3>
+            <p class="post__caption">A black Honda Civic with orange accents and a blue BMW on a summer evening.</p>
+          </div>
           <img class="post__photo post__photo--lead" src="blog-photos/2025-07-19-civic-bmw-03.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="Black Honda Civic parked beside a blue BMW" loading="lazy" decoding="async">
           <div class="post__grid">
             <img class="post__photo" src="blog-photos/2025-07-19-civic-bmw-01.jpg" width="1600" height="1067" alt="Black Honda Civic with orange accents, front three-quarter view" loading="lazy" decoding="async">
@@ -836,6 +866,68 @@
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     update();
+  })();
+
+  // ---- Post photos: rows that fill the width, each photo at its own proportions (phones keep one per row) ----
+  (function() {
+    var grids = document.querySelectorAll('.post__grid');
+    if (!grids.length || !('ResizeObserver' in window)) return;  // without it, the CSS column layout stays
+    var GAP = 12;
+    var phone = window.matchMedia('(max-width: 600px)');
+
+    // Split the photos, in order, into `rows` groups whose total aspect ratios are as even as possible.
+    function split(ratios, rows) {
+      var n = ratios.length, sum = [0], best = [], from = [], r, i, j;
+      for (i = 0; i < n; i++) sum.push(sum[i] + ratios[i]);
+      var ideal = sum[n] / rows;
+      for (r = 0; r <= rows; r++) { best.push([]); from.push([]); for (i = 0; i <= n; i++) best[r].push(Infinity); }
+      best[0][0] = 0;
+      for (r = 1; r <= rows; r++) {
+        for (i = r; i <= n; i++) {
+          for (j = r - 1; j < i; j++) {
+            var d = sum[i] - sum[j] - ideal, cost = best[r - 1][j] + d * d;
+            if (cost < best[r][i]) { best[r][i] = cost; from[r][i] = j; }
+          }
+        }
+      }
+      var out = [], end = n;
+      for (r = rows; r > 0; r--) { out.unshift([from[r][end], end]); end = from[r][end]; }
+      return out;
+    }
+
+    function layout(grid) {
+      var photos = grid.children, width = Math.floor(grid.getBoundingClientRect().width), p;
+      if (phone.matches) {
+        grid.classList.remove('is-justified');
+        for (p = 0; p < photos.length; p++) photos[p].style.width = '';
+        grid.laidOutAt = 0;
+        return;
+      }
+      if (!width || width === grid.laidOutAt) return;  // a closed "Show all", or nothing changed
+      grid.laidOutAt = width;
+      var ratios = [], total = 0;
+      for (p = 0; p < photos.length; p++) {
+        var a = (+photos[p].getAttribute('width') || 3) / (+photos[p].getAttribute('height') || 2);
+        ratios.push(a);
+        total += a;
+      }
+      // Taller rows on narrow screens (bigger photos), shorter rows on wide ones (more photos per row)
+      var share = Math.min(0.4, Math.max(0.24, 0.4 - (width - 900) * 0.16 / 300));
+      var target = Math.min(420, Math.max(200, width * share));
+      var rows = Math.max(1, Math.min(ratios.length, Math.round(total * target / width)));
+      split(ratios, rows).forEach(function(row) {
+        var sum = 0, i;
+        for (i = row[0]; i < row[1]; i++) sum += ratios[i];
+        var height = (width - GAP * (row[1] - row[0] - 1)) / sum;
+        // A row of one or two photos (or a very tall row) would get huge, so cap it and let it sit at the left
+        if (row[1] - row[0] <= 2 || height > target * 2) height = Math.min(height, target * 1.6);
+        for (i = row[0]; i < row[1]; i++) photos[i].style.width = Math.floor(ratios[i] * height * 100) / 100 + 'px';
+      });
+      grid.classList.add('is-justified');
+    }
+
+    var resize = new ResizeObserver(function(entries) { entries.forEach(function(e) { layout(e.target); }); });
+    for (var g = 0; g < grids.length; g++) resize.observe(grids[g]);
   })();
 
   // ---- Shared helpers for data-driven sections ----
