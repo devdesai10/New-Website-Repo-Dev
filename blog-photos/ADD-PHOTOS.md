@@ -28,7 +28,9 @@ another site.
 
 Posts are written directly in `blog.html` between the `<!-- POSTS:START -->` and
 `<!-- POSTS:END -->` markers. Copy the commented template just above those markers,
-put your images in this folder, and point the `src` attributes here.
+put your images in this folder, and point the `src` attributes here. Only the newest
+post lives there: move the one it replaces to the top of the gallery, between the
+`<!-- GALLERY:START -->` and `<!-- GALLERY:END -->` markers.
 
 ## Tips
 

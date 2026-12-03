@@ -116,7 +116,6 @@
   .text-link { color: var(--accent); text-decoration: none; font-weight: 500; }
   .text-link:hover { text-decoration: underline; }
 
-  .posts { padding-bottom: 100px; }
   .post, .posts__empty { padding: 56px 0; border-top: 1px solid var(--border-subtle); }
   .posts__empty { color: var(--text-muted); font-size: 1.05rem; }
   .post__date { display: block; font-size: 0.75rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.04em; text-transform: uppercase; font-variant-numeric: tabular-nums; margin-bottom: 8px; }
@@ -144,7 +143,8 @@
 
   /* ---- Blog sections (events, feed, bag, booking) ---- */
   main > .container { width: 100%; }
-  .blog-section { padding: 64px 0; border-top: 1px solid var(--border-subtle); scroll-margin-top: 64px; }
+  /* Jumps land below the site nav (48px) and the section bar (50px); the section's top border tucks under the bar's */
+  .blog-section { padding: 64px 0; border-top: 1px solid var(--border-subtle); scroll-margin-top: 97px; }
   .blog-section__title { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.1; margin: 4px 0 10px; }
   .blog-section__intro { color: var(--text-secondary); font-size: 1.05rem; max-width: 620px; line-height: 1.6; margin-bottom: 40px; }
 
@@ -155,11 +155,26 @@
   .blog-btn[disabled] { opacity: 0.7; cursor: default; }
 
   /* Jump chips */
-  .blog-jump { display: flex; flex-wrap: wrap; gap: 10px; padding: 4px 0 2px; }
-  .blog-jump a { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); border-radius: 980px; padding: 9px 16px; text-decoration: none; transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease-out; }
-  .blog-jump a:active { transform: scale(0.97); }
-  .blog-jump a i { color: var(--accent); font-size: 1rem; }
-  @media (hover: hover) and (pointer: fine) { .blog-jump a:hover { background: var(--bg-card-hover); color: var(--text); } }
+  /* Section bar: sticks under the 48px site nav; its frosted background fades in once it's stuck */
+  .blog-jump-bar { position: sticky; top: 48px; z-index: 90; }
+  .blog-jump-bar::before { content: ''; position: absolute; inset: 0; background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--border-subtle); opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+  .blog-jump-bar.is-stuck::before { opacity: 1; }
+  .blog-jump-bar > .container { display: flex; align-items: center; gap: 12px; padding-top: 8px; padding-bottom: 8px; }
+  /* Links scroll sideways on narrow screens; the 4px padding keeps focus rings from being clipped */
+  .blog-jump { position: relative; display: flex; gap: 8px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; padding: 4px; margin: -4px; }
+  .blog-jump::-webkit-scrollbar { display: none; }
+  .blog-jump a, .blog-jump__book { flex-shrink: 0; display: inline-flex; align-items: center; gap: 7px; font-size: 0.8rem; font-weight: 500; line-height: 18px; white-space: nowrap; border-radius: 980px; padding: 8px 15px; text-decoration: none; transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease-out; }
+  .blog-jump a { color: var(--text-secondary); background: var(--bg-card); }
+  .blog-jump a i { color: var(--accent); font-size: 1rem; line-height: 1; }
+  .blog-jump a[aria-current="true"] { background: var(--text); color: var(--bg); }
+  .blog-jump__book { margin-left: auto; background: var(--accent); color: #fff; font-weight: 600; }
+  .blog-jump__book[aria-current="true"] { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  .blog-jump a:active, .blog-jump__book:active { transform: scale(0.97); }
+  .blog-jump a:focus-visible, .blog-jump__book:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .blog-jump a:not([aria-current="true"]):hover { background: var(--bg-card-hover); color: var(--text); }
+    .blog-jump__book:hover { background: var(--accent-hover); }
+  }
 
   /* Events timeline */
   .events { position: relative; }
@@ -179,6 +194,8 @@
 
   /* Recent frames feed */
   .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  /* Space between the feed and the older posts under it */
+  .feed-grid + .posts { margin-top: 48px; }
   .feed-item { position: relative; margin: 0; border-radius: 14px; overflow: hidden; background: var(--bg-card); aspect-ratio: 4 / 5; cursor: zoom-in; }
   .feed-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .feed-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1); }
@@ -266,12 +283,14 @@
     .post, .posts__empty { padding: 40px 0; }
     .post__grid { columns: 1; }
     .blog-section { padding: 48px 0; }
+    /* Fade the right edge so it's clear the section links scroll sideways */
+    .blog-jump { padding-right: 28px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
   }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { transform: none; transition: opacity 0.3s ease; }
-    .feed-item img, .lightbox img, .bag-card, .blog-jump a, .blog-btn, .book__link, .lightbox__close, .post__more > summary, .post__more > summary i { transition: opacity 0.2s ease !important; }
+    .feed-item img, .lightbox img, .bag-card, .blog-jump a, .blog-jump__book, .blog-btn, .book__link, .lightbox__close, .post__more > summary, .post__more > summary i { transition: opacity 0.2s ease !important; }
     .lightbox img { transform: none !important; }
   }
 </style>
@@ -318,14 +337,18 @@
 </header>
 
 <main>
-  <div class="container">
-    <nav class="blog-jump reveal" aria-label="Blog sections">
-      <a href="#events"><i class="ri-calendar-event-line"></i> Upcoming meets</a>
-      <a href="#posts"><i class="ri-image-2-line"></i> Posts</a>
-      <a href="#feed"><i class="ri-gallery-line"></i> Recent frames</a>
-      <a href="#bag"><i class="ri-camera-line"></i> In my bag</a>
-      <a href="#book"><i class="ri-mail-send-line"></i> Book a shoot</a>
-    </nav>
+  <!-- Section bar. It sticks under the site nav. It's a div with role="navigation" because the
+       site-wide "nav" style would pin a <nav> to the top of the screen, behind the site nav. -->
+  <div class="blog-jump-bar" id="jump-bar" role="navigation" aria-label="Blog sections">
+    <div class="container">
+      <div class="blog-jump">
+        <a href="#events"><i class="ri-calendar-event-line" aria-hidden="true"></i> Upcoming meets</a>
+        <a href="#posts"><i class="ri-image-2-line" aria-hidden="true"></i> Latest post</a>
+        <a href="#feed"><i class="ri-gallery-line" aria-hidden="true"></i> Gallery</a>
+        <a href="#bag"><i class="ri-camera-line" aria-hidden="true"></i> In my bag</a>
+      </div>
+      <a class="blog-jump__book" href="#book"><i class="ri-mail-send-line" aria-hidden="true"></i> Book a shoot</a>
+    </div>
   </div>
 
   <!-- Upcoming car meets -->
@@ -354,7 +377,8 @@
       <h2 class="blog-section__title reveal">Recent posts.</h2>
       <div class="posts">
 <!--
-  Post template. Newest post goes first. Web copies live in blog-photos/ (long edge 1600px, no metadata);
+  Post template. Only the newest post stays here; when you add one, move the previous post to the
+  top of the gallery list (between the GALLERY markers). Web copies live in blog-photos/ (long edge 1600px, no metadata);
   full-size exports go in blog-photos/originals/, which git ignores so they never get published.
   The lead photo needs style="--ar: WIDTH / HEIGHT" (for example 1.5 for 1600 x 1067).
   Leave out the lead class for two-photo posts so the pair sits side by side.
@@ -391,7 +415,30 @@
             <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-07.jpg" width="1600" height="1067" alt="Close-up of a three-piece wheel of the BRZ with a red center cap" loading="lazy" decoding="async">
           </div>
         </article>
+<!-- POSTS:END -->
+      </div>
+    </div>
+  </section>
 
+  <!-- Recent frames feed -->
+  <section id="feed" class="blog-section">
+    <div class="container">
+      <p class="section__label reveal">Gallery</p>
+      <h2 class="blog-section__title reveal">Recent frames.</h2>
+      <p class="blog-section__intro reveal">A rolling feed of shots straight from recent meets and sessions.</p>
+<!--
+  Photos load from photos.json (newest first — add new entries at the top).
+  Drop the image file in blog-photos/, then add an entry:
+    { "src": "blog-photos/2027-03-14-gtr.jpg", "alt": "Silver GT-R at dusk",
+      "caption": "Dusk pull-up", "date": "Mar 2027" }
+  Images must live in this repo (the blog's security policy blocks off-site images).
+-->
+      <div class="feed-grid" id="feed-grid">
+        <div class="feed__empty"><i class="ri-camera-line"></i>Loading recent frames&hellip;</div>
+      </div>
+      <div class="posts">
+<!-- Older posts, newest first. When a new post goes in Recent posts, move the one it replaces to the top of this list. -->
+<!-- GALLERY:START -->
         <article class="post reveal">
           <p class="post__date"><time datetime="2026-08-21">Aug 21, 2026</time> &middot; Sony &alpha;7 II</p>
           <h3 class="post__title">RWB Porsche at sunset</h3>
@@ -528,26 +575,7 @@
             <img class="post__photo" src="blog-photos/2025-07-19-civic-bmw-06.jpg" width="1600" height="1067" alt="Blue BMW in front of a white dome" loading="lazy" decoding="async">
           </div>
         </article>
-<!-- POSTS:END -->
-      </div>
-    </div>
-  </section>
-
-  <!-- Recent frames feed -->
-  <section id="feed" class="blog-section">
-    <div class="container">
-      <p class="section__label reveal">Gallery</p>
-      <h2 class="blog-section__title reveal">Recent frames.</h2>
-      <p class="blog-section__intro reveal">A rolling feed of shots straight from recent meets and sessions.</p>
-<!--
-  Photos load from photos.json (newest first — add new entries at the top).
-  Drop the image file in blog-photos/, then add an entry:
-    { "src": "blog-photos/2027-03-14-gtr.jpg", "alt": "Silver GT-R at dusk",
-      "caption": "Dusk pull-up", "date": "Mar 2027" }
-  Images must live in this repo (the blog's security policy blocks off-site images).
--->
-      <div class="feed-grid" id="feed-grid">
-        <div class="feed__empty"><i class="ri-camera-line"></i>Loading recent frames&hellip;</div>
+<!-- GALLERY:END -->
       </div>
     </div>
   </section>
@@ -557,7 +585,7 @@
     <div class="container">
       <p class="section__label reveal">Gear</p>
       <h2 class="blog-section__title reveal">What's in my bag.</h2>
-      <p class="blog-section__intro reveal">The bodies I carry to every meet.</p>
+      <p class="blog-section__intro reveal">The camera bodies I carry.</p>
       <div class="bag-list">
         <article class="bag-card reveal">
           <div class="bag-card__mark">
@@ -766,6 +794,50 @@
   }, { rootMargin: '0px 0px -60px 0px' });
   document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
 
+  // ---- Section bar: frosted once it sticks, and highlights the section you're in ----
+  (function() {
+    var bar = document.getElementById('jump-bar');
+    if (!bar) return;
+    var row = bar.querySelector('.blog-jump');
+    var links = Array.prototype.slice.call(bar.querySelectorAll('a[href^="#"]'));
+    var sections = links.map(function(a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var current = -1, ticking = false;
+
+    // On narrow screens the links scroll sideways; keep the highlighted one in view.
+    function showInRow(a) {
+      if (!row.contains(a) || row.scrollWidth <= row.clientWidth) return;
+      var left = a.offsetLeft, right = left + a.offsetWidth;
+      if (left < row.scrollLeft || right > row.scrollLeft + row.clientWidth) {
+        row.scrollTo({ left: Math.max(0, left - 16), behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+      }
+    }
+
+    function update() {
+      ticking = false;
+      var box = bar.getBoundingClientRect();
+      var stuck = box.top <= 48.5;
+      bar.classList.toggle('is-stuck', stuck);
+      var line = box.bottom + 24, next = -1;
+      if (stuck) {  // nothing is highlighted while the bar still sits under the header
+        sections.forEach(function(s, i) { if (s && s.getBoundingClientRect().top <= line) next = i; });
+        // The booking section is the last one and can't reach the line, so count the page end as booking.
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) next = sections.length - 1;
+      }
+      if (next === current) return;
+      current = next;
+      links.forEach(function(a, i) {
+        if (i === current) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      if (current >= 0) showInRow(links[current]);
+    }
+
+    function schedule() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  })();
+
   // ---- Shared helpers for data-driven sections ----
   // Escape values before they go into innerHTML (data is same-origin, but escape at the boundary anyway).
   function escHtml(value) {
@@ -844,7 +916,7 @@
     var lightbox = document.getElementById('lightbox');
     var lightboxImg = document.getElementById('lightbox-img');
     var lightboxClose = lightbox ? lightbox.querySelector('.lightbox__close') : null;
-    var EMPTY = '<div class="feed__empty"><i class="ri-camera-line" aria-hidden="true"></i>Latest frames land here. Add shots to <code>photos.json</code>.</div>';
+    var EMPTY = '<div class="feed__empty"><i class="ri-camera-line" aria-hidden="true"></i>Latest shots land here.';
 
     function openLightbox(src, alt) {
       if (!lightbox) return;
