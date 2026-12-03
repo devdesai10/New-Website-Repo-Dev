@@ -1,16 +1,16 @@
 {
-  "name": "Testing out shoes",
+  "name": "5am 5k",
   "type": "Run",
   "sport_type": "Run",
-  "distance": 1931.2,
-  "moving_time": 528,
-  "total_elevation_gain": 0,
-  "start_date_local": "2026-12-01T18:13:48Z",
-  "id": 21195616580,
-  "average_speed": 3.658,
-  "max_speed": 0,
-  "average_heartrate": null,
-  "max_heartrate": null,
-  "kudos_count": 7,
-  "elapsed_time": 528
+  "distance": 6099.1,
+  "moving_time": 2255,
+  "total_elevation_gain": 28.3,
+  "start_date_local": "2026-12-03T05:16:52Z",
+  "id": 21212524070,
+  "average_speed": 2.705,
+  "max_speed": 18.28,
+  "average_heartrate": 160.7,
+  "max_heartrate": 177.0,
+  "kudos_count": 5,
+  "elapsed_time": 2435
 }
