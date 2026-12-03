@@ -1,3 +1,4 @@
+https://devdesai10.github.io/New-Website-Repo-Dev/blog.html
 Started Updating on 3/6/26
 
 Created this portfolio following a shit ton of Youtube Tutorials
