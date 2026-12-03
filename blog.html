@@ -224,14 +224,44 @@
   .feed__empty i { font-size: 1.8rem; color: var(--text-dim); display: block; margin-bottom: 10px; }
   .feed__empty code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--bg-card); padding: 2px 6px; border-radius: 6px; }
 
-  /* Lightbox */
-  .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
-  .lightbox.open { opacity: 1; visibility: visible; }
-  .lightbox img { max-width: 92vw; max-height: 86vh; object-fit: contain; border-radius: 10px; transform: scale(0.96); transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
+  /* Photo viewer (lightbox): post photos and recent frames open here with their caption */
+  html { scrollbar-gutter: stable; }  /* keeps the page from shifting when the viewer locks scrolling */
+  html.lightbox-open, html.lightbox-open body { overflow: hidden; }
+  .lightbox { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); display: flex; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; overscroll-behavior: contain; opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0.25s; }
+  /* Visible the moment it opens (so focus can move into it); on close it stays visible until the fade ends */
+  .lightbox.open { opacity: 1; visibility: visible; transition: opacity 0.25s ease, visibility 0s; }
+  .lightbox__figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 14px; cursor: default; }
+  .lightbox img { display: block; max-width: calc(100vw - 48px); max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); object-fit: contain; border-radius: 10px; transform: scale(0.96); transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1); }
   .lightbox.open img { transform: scale(1); }
-  .lightbox__close { position: absolute; top: 16px; right: 18px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.1); border: none; color: #fff; font-size: 1.3rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s ease, transform 0.15s ease-out; }
-  .lightbox__close:hover { background: rgba(255,255,255,0.2); }
-  .lightbox__close:active { transform: scale(0.94); }
+  .lightbox__caption { max-width: min(680px, calc(100vw - 48px)); text-align: center; display: flex; flex-direction: column; gap: 4px; }
+  .lightbox__text { color: #f5f5f7; font-size: 0.95rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; }
+  .lightbox__meta { color: rgba(255,255,255,0.6); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
+  .lightbox__text:empty, .lightbox__meta:empty { display: none; }
+  .lightbox__close, .lightbox__nav { position: absolute; z-index: 1; border-radius: 50%; border: none; color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.25s ease, opacity 0.2s ease, transform 0.15s ease-out; }
+  .lightbox__close { top: 16px; right: 18px; width: 40px; height: 40px; background: rgba(255,255,255,0.1); font-size: 1.3rem; }
+  .lightbox__nav { top: 50%; translate: 0 -50%; width: 44px; height: 44px; background: rgba(255,255,255,0.1); font-size: 1.6rem; }
+  .lightbox__nav--prev { left: 16px; }
+  .lightbox__nav--next { right: 16px; }
+  .lightbox__nav[hidden] { display: none; }
+  .lightbox__nav[aria-disabled="true"] { opacity: 0.3; cursor: default; }
+  .lightbox__close:active, .lightbox__nav:not([aria-disabled="true"]):active { transform: scale(0.94); }
+  .lightbox button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    .lightbox__close:hover, .lightbox__nav:not([aria-disabled="true"]):hover { background: rgba(255,255,255,0.2); }
+  }
+  /* Wider screens: room at the sides for the arrows, so they never cover the photo */
+  @media (min-width: 700px) {
+    .lightbox { padding: 24px 76px; }
+    .lightbox img { max-width: calc(100vw - 152px); }
+    .lightbox__caption { max-width: min(680px, calc(100vw - 152px)); }
+  }
+  /* Phones: the arrows sit over the photo, so give them a darker backing */
+  @media (max-width: 699px) {
+    .lightbox__nav { background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.15); }
+  }
+  /* Post photos open in the viewer (the script makes them focusable and adds role="button") */
+  .post__photo[role="button"] { cursor: zoom-in; }
+  .post__photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   /* What's in my bag */
   .bag-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 620px), 1fr)); gap: 16px; }
@@ -304,7 +334,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { transform: none; transition: opacity 0.3s ease; }
-    .feed-item img, .lightbox img, .bag-card, .blog-jump a, .blog-jump__book, .blog-btn, .book__link, .lightbox__close, .post__more > summary, .post__more > summary i { transition: opacity 0.2s ease !important; }
+    .feed-item img, .lightbox img, .bag-card, .blog-jump a, .blog-jump__book, .blog-btn, .book__link, .lightbox__close, .lightbox__nav, .post__more > summary, .post__more > summary i { transition: opacity 0.2s ease !important; }
     .lightbox img { transform: none !important; }
   }
 </style>
@@ -397,6 +427,7 @@
   The lead photo needs style="--ar: WIDTH / HEIGHT" (for example 1.5 for 1600 x 1067).
   Leave out the lead class for two-photo posts so the pair sits side by side.
   For long shoots, show the lead plus four photos and put the rest in the details block.
+  Clicking a photo opens it with its alt text as the caption; add data-caption="..." to an img to show different text.
 
     <article class="post reveal">
       <div class="post__head">
@@ -767,10 +798,18 @@
   </section>
 </main>
 
-<!-- Lightbox for the recent-frames feed -->
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__close" type="button" aria-label="Close photo"><i class="ri-close-line"></i></button>
-  <img id="lightbox-img" src="" alt="">
+<!-- Photo viewer: post photos and recent frames open here, with their caption -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
+  <button class="lightbox__close" type="button" aria-label="Close photo"><i class="ri-close-line" aria-hidden="true"></i></button>
+  <button class="lightbox__nav lightbox__nav--prev" type="button" aria-label="Previous photo" hidden><i class="ri-arrow-left-s-line" aria-hidden="true"></i></button>
+  <figure class="lightbox__figure">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption class="lightbox__caption" aria-live="polite">
+      <span class="lightbox__text"></span>
+      <span class="lightbox__meta"></span>
+    </figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__nav--next" type="button" aria-label="Next photo" hidden><i class="ri-arrow-right-s-line" aria-hidden="true"></i></button>
 </div>
 
 <footer>
@@ -1001,30 +1040,130 @@
       .catch(function() { wrap.innerHTML = EMPTY; });
   })();
 
-  // ---- Recent frames feed (photos.json) + lightbox ----
+  // ---- Photo viewer: opens post photos and recent frames full size, with their caption ----
+  var viewer = (function() {
+    var box = document.getElementById('lightbox');
+    if (!box) return { open: function() {} };
+    var img = document.getElementById('lightbox-img');
+    var text = box.querySelector('.lightbox__text');
+    var meta = box.querySelector('.lightbox__meta');
+    var closeBtn = box.querySelector('.lightbox__close');
+    var prevBtn = box.querySelector('.lightbox__nav--prev');
+    var nextBtn = box.querySelector('.lightbox__nav--next');
+    var items = [], index = 0, opener = null, token = 0;
+
+    function fill(item) {
+      img.src = item.src;
+      img.alt = item.alt || '';
+      text.textContent = item.caption || '';
+      var where = items.length > 1 ? (index + 1) + ' / ' + items.length : '';
+      meta.textContent = [item.meta, where].filter(Boolean).join(' \u00b7 ');
+    }
+
+    function controls() {
+      prevBtn.hidden = nextBtn.hidden = items.length < 2;
+      prevBtn.setAttribute('aria-disabled', String(index === 0));
+      nextBtn.setAttribute('aria-disabled', String(index === items.length - 1));
+      // Start loading the photos either side so stepping through feels instant
+      [index - 1, index + 1].forEach(function(i) { if (items[i]) new Image().src = items[i].src; });
+    }
+
+    // Swap only once the next photo is ready, so the photo and its caption always change together
+    function step(delta) {
+      var next = index + delta;
+      if (!box.classList.contains('open') || next < 0 || next >= items.length) return;
+      index = next;
+      controls();
+      var mine = ++token, item = items[index], pre = new Image();
+      pre.src = item.src;
+      (pre.decode ? pre.decode() : Promise.resolve()).catch(function() {}).then(function() {
+        if (mine === token) fill(item);
+      });
+    }
+
+    // While the viewer is open, everything behind it is skipped by Tab and screen readers
+    function setBackgroundInert(on) {
+      Array.prototype.forEach.call(document.body.children, function(el) {
+        if (el !== box && el.tagName !== 'SCRIPT') el.inert = on;
+      });
+    }
+
+    function open(list, start, from) {
+      if (!list.length) return;
+      items = list;
+      index = Math.max(0, Math.min(start, list.length - 1));
+      opener = from || null;
+      token++;
+      fill(items[index]);
+      controls();
+      box.classList.add('open');
+      box.setAttribute('aria-hidden', 'false');
+      document.documentElement.classList.add('lightbox-open');
+      setBackgroundInert(true);
+      closeBtn.focus();
+    }
+
+    function close() {
+      if (!box.classList.contains('open')) return;
+      token++;
+      box.classList.remove('open');
+      box.setAttribute('aria-hidden', 'true');
+      document.documentElement.classList.remove('lightbox-open');
+      setBackgroundInert(false);
+      if (opener) opener.focus({ preventScroll: true });
+      opener = null;
+    }
+
+    box.addEventListener('click', function(ev) {
+      if (ev.target === box || closeBtn.contains(ev.target)) close();
+    });
+    prevBtn.addEventListener('click', function() { step(-1); });
+    nextBtn.addEventListener('click', function() { step(1); });
+    document.addEventListener('keydown', function(ev) {
+      if (!box.classList.contains('open')) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+      else if (ev.key === 'ArrowLeft') { ev.preventDefault(); step(-1); }
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); step(1); }
+    });
+    return { open: open };
+  })();
+
+  // ---- Post photos: click (or Enter) to open one, then step through the rest of that shoot ----
+  (function() {
+    document.querySelectorAll('.post .post__photo').forEach(function(img) {
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-haspopup', 'dialog');
+    });
+
+    function openFrom(img) {
+      var post = img.closest('.post');
+      var list = Array.prototype.slice.call(post.querySelectorAll('.post__photo'));
+      var title = post.querySelector('.post__title'), date = post.querySelector('.post__date time');
+      var about = [title && title.textContent.trim(), date && date.textContent.trim()].filter(Boolean).join(' \u00b7 ');
+      viewer.open(list.map(function(p) {
+        return { src: p.currentSrc || p.src, alt: p.alt, caption: p.getAttribute('data-caption') || p.alt, meta: about };
+      }), list.indexOf(img), img);
+    }
+
+    document.addEventListener('click', function(ev) {
+      var img = ev.target.closest && ev.target.closest('.post .post__photo');
+      if (img) openFrom(img);
+    });
+    document.addEventListener('keydown', function(ev) {
+      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches && ev.target.matches('.post .post__photo')) {
+        ev.preventDefault();
+        openFrom(ev.target);
+      }
+    });
+  })();
+
+  // ---- Recent frames feed (photos.json); tiles open in the photo viewer ----
   (function() {
     var grid = document.getElementById('feed-grid');
     if (!grid) return;
-    var lightbox = document.getElementById('lightbox');
-    var lightboxImg = document.getElementById('lightbox-img');
-    var lightboxClose = lightbox ? lightbox.querySelector('.lightbox__close') : null;
     var EMPTY = '<div class="feed__empty"><i class="ri-camera-line" aria-hidden="true"></i>Latest shots land here.';
 
-    function openLightbox(src, alt) {
-      if (!lightbox) return;
-      lightboxImg.src = src;
-      lightboxImg.alt = alt || '';
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('menu-open');
-    }
-    function closeLightbox() {
-      if (!lightbox) return;
-      lightbox.classList.remove('open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('menu-open');
-      lightboxImg.src = '';
-    }
 
     function render(photos) {
       var list = (Array.isArray(photos) ? photos : []).filter(function(p) { return p && p.src; });
@@ -1049,8 +1188,11 @@
       });
       grid.innerHTML = html;
 
-      grid.querySelectorAll('.feed-item').forEach(function(item) {
-        function go() { openLightbox(item.getAttribute('data-full'), item.getAttribute('data-alt')); }
+      var frames = list.map(function(p) {
+        return { src: p.src, alt: p.alt || p.caption || 'Photo', caption: p.caption || p.alt || '', meta: p.date || p.meta || '' };
+      });
+      grid.querySelectorAll('.feed-item').forEach(function(item, i) {
+        function go() { viewer.open(frames, i, item); }
         item.addEventListener('click', go);
         item.addEventListener('keydown', function(ev) {
           if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); go(); }
@@ -1058,16 +1200,6 @@
       });
     }
 
-    if (lightbox) {
-      lightbox.addEventListener('click', function(ev) {
-        if (ev.target === lightbox || (lightboxClose && (ev.target === lightboxClose || lightboxClose.contains(ev.target)))) {
-          closeLightbox();
-        }
-      });
-      document.addEventListener('keydown', function(ev) {
-        if (ev.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
-      });
-    }
 
     fetch('photos.json?v=' + Date.now())
       .then(function(res) { return res.json(); })
