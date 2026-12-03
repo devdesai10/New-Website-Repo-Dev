@@ -1,0 +1,5 @@
+# Full-size photo exports stay on this computer. Only the resized copies in blog-photos/ get published.
+blog-photos/originals/
+
+# Folder settings macOS Finder writes into every folder it opens
+.DS_Store

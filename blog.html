@@ -129,6 +129,18 @@
   .post__grid { columns: 2; column-gap: 12px; margin-bottom: -12px; }
   .post__photo--lead + .post__grid { margin-top: 12px; }
   .post__grid .post__photo { width: 100%; margin-bottom: 12px; break-inside: avoid; border-radius: 12px; }
+  /* Long shoots fold their extra photos behind "Show all"; lazy images inside only load once it's opened */
+  .post__more { margin-top: 20px; }
+  .post__more > summary { display: inline-flex; align-items: center; gap: 6px; list-style: none; cursor: pointer; user-select: none; -webkit-user-select: none; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); background: var(--bg-card); border-radius: 980px; padding: 10px 14px 10px 18px; transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease-out; }
+  .post__more > summary::-webkit-details-marker { display: none; }
+  .post__more > summary:active { transform: scale(0.97); }
+  .post__more > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .post__more > summary i { font-size: 1.1rem; color: var(--text-dim); transition: transform 0.2s ease-out; }
+  .post__more[open] > summary i { transform: rotate(180deg); }
+  .post__more-hide, .post__more[open] .post__more-show { display: none; }
+  .post__more[open] .post__more-hide { display: inline; }
+  .post__more > .post__grid { margin-top: 16px; }
+  @media (hover: hover) and (pointer: fine) { .post__more > summary:hover { background: var(--bg-card-hover); color: var(--text); } }
 
   /* ---- Blog sections (events, feed, bag, booking) ---- */
   main > .container { width: 100%; }
@@ -259,7 +271,7 @@
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { transform: none; transition: opacity 0.3s ease; }
-    .feed-item img, .lightbox img, .bag-card, .blog-jump a, .blog-btn, .book__link, .lightbox__close { transition: opacity 0.2s ease !important; }
+    .feed-item img, .lightbox img, .bag-card, .blog-jump a, .blog-btn, .book__link, .lightbox__close, .post__more > summary, .post__more > summary i { transition: opacity 0.2s ease !important; }
     .lightbox img { transform: none !important; }
   }
 </style>
@@ -342,22 +354,180 @@
       <h2 class="blog-section__title reveal">Recent posts.</h2>
       <div class="posts">
 <!--
-  Post template. Newest post goes first. Photos live in blog-photos/.
-  The lead photo needs style="--ar: WIDTH / HEIGHT" (for example 0.8 for 1080 x 1350).
+  Post template. Newest post goes first. Web copies live in blog-photos/ (long edge 1600px, no metadata);
+  full-size exports go in blog-photos/originals/, which git ignores so they never get published.
+  The lead photo needs style="--ar: WIDTH / HEIGHT" (for example 1.5 for 1600 x 1067).
   Leave out the lead class for two-photo posts so the pair sits side by side.
+  For long shoots, show the lead plus four photos and put the rest in the details block.
 
     <article class="post reveal">
-      <time class="post__date" datetime="2026-05-17">May 17, 2026</time>
-      <h2 class="post__title">Post title</h2>
+      <p class="post__date"><time datetime="2026-05-17">May 17, 2026</time> &middot; Sony &alpha;7 II</p>
+      <h3 class="post__title">Post title</h3>
       <p class="post__caption">What the shoot was about.</p>
-      <img class="post__photo post__photo--lead" src="blog-photos/2026-05-17-1.jpg" width="1080" height="1350" style="--ar: 0.8" alt="Describe the photo" fetchpriority="high">
+      <img class="post__photo post__photo--lead" src="blog-photos/2026-05-17-gtr-01.jpg" width="1600" height="1067" style="--ar: 1.5" alt="Describe the photo" loading="lazy" decoding="async">
       <div class="post__grid">
-        <img class="post__photo" src="blog-photos/2026-05-17-2.jpg" width="1080" height="1350" alt="Describe the photo" loading="lazy" decoding="async">
+        <img class="post__photo" src="blog-photos/2026-05-17-gtr-02.jpg" width="1067" height="1600" alt="Describe the photo" loading="lazy" decoding="async">
       </div>
+      <details class="post__more">
+        <summary><span class="post__more-show">Show all 12 photos</span><span class="post__more-hide">Show fewer photos</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+        <div class="post__grid">
+          <img class="post__photo" src="blog-photos/2026-05-17-gtr-03.jpg" width="1600" height="1067" alt="Describe the photo" loading="lazy" decoding="async">
+        </div>
+      </details>
     </article>
 -->
 <!-- POSTS:START -->
-        <p class="posts__empty">In Progress.</p>
+        <article class="post reveal">
+          <p class="post__date"><time datetime="2026-08-29">Aug 29, 2026</time> &middot; Sony &alpha;7 II</p>
+          <h3 class="post__title">Grey M3, a white RX-7, and a white BRZ</h3>
+          <p class="post__caption">Early morning light on a grey BMW M3, white Mazda RX-7, and a white Subaru BRZ.</p>
+          <img class="post__photo post__photo--lead" src="blog-photos/2026-08-29-m3-rx7-03.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="Front end of the grey BMW M3" loading="lazy" decoding="async">
+          <div class="post__grid">
+            <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-01.jpg" width="1600" height="1067" alt="Grey BMW M3, side profile" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-02.jpg" width="1600" height="1067" alt="Grey BMW M3, front three-quarter view" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-04.jpg" width="1600" height="1067" alt="White Mazda RX-7 with its hood up, side profile" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-05.jpg" width="1067" height="1600" alt="Front fender and wheel of the white Mazda RX-7" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-06.jpg" width="1600" height="1067" alt="Front fender of BRZ on three-piece wheels" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-29-m3-rx7-07.jpg" width="1600" height="1067" alt="Close-up of a three-piece wheel of the BRZ with a red center cap" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="post reveal">
+          <p class="post__date"><time datetime="2026-08-21">Aug 21, 2026</time> &middot; Sony &alpha;7 II</p>
+          <h3 class="post__title">RWB Porsche at sunset</h3>
+          <p class="post__caption">An RWB Porsche in Rothmans livery, parked by a white dome as the sky turned pink.</p>
+          <img class="post__photo post__photo--lead" src="blog-photos/2026-08-21-rwb-porsche-17.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="RWB Porsche, front three-quarter view, under a pink sunset sky" loading="lazy" decoding="async">
+          <div class="post__grid">
+            <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-07.jpg" width="1600" height="1067" alt="RWB Porsche side profile in Rothmans livery" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-01.jpg" width="1067" height="1600" alt="RWB Porsche in Rothmans livery, head-on, in front of a white dome" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-10.jpg" width="1600" height="1067" alt="RWB Porsche from behind, with RWB lettering on the rear" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-18.jpg" width="1067" height="1600" alt="RWB Porsche below the white dome and a pink sky" loading="lazy" decoding="async">
+          </div>
+          <details class="post__more">
+            <summary><span class="post__more-show">Show all 18 photos</span><span class="post__more-hide">Show fewer photos</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+            <div class="post__grid">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-02.jpg" width="1067" height="1600" alt="Another head-on view of the RWB Porsche" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-03.jpg" width="1067" height="1600" alt="RWB Porsche head-on, with a passer-by at the edge of the frame" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-04.jpg" width="1067" height="1600" alt="Front corner of the RWB Porsche" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-05.jpg" width="1067" height="1600" alt="Another close view of the RWB Porsche front corner" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-06.jpg" width="1600" height="1067" alt="RWB Porsche, rear three-quarter view, with a tall Liberty Walk wing" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-08.jpg" width="1600" height="1067" alt="Another side profile of the RWB Porsche" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-09.jpg" width="1600" height="1067" alt="Number 2 on the door of the RWB Porsche" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-11.jpg" width="1600" height="1067" alt="Another rear view of the RWB Porsche" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-12.jpg" width="1067" height="1600" alt="Front end of the RWB Porsche against the white dome" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-13.jpg" width="1067" height="1600" alt="Another close view of the RWB Porsche front end" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-14.jpg" width="1600" height="1067" alt="RWB Porsche head-on under a pink sky, with a blue car behind it" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-15.jpg" width="1600" height="1067" alt="Another head-on view of the RWB Porsche under a pink sky" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-08-21-rwb-porsche-16.jpg" width="1600" height="1067" alt="RWB Porsche, front three-quarter view, as someone walks past" loading="lazy" decoding="async">
+            </div>
+          </details>
+        </article>
+
+        <article class="post reveal">
+          <p class="post__date"><time datetime="2026-06-27">Jun 27, 2026</time> &middot; Sony &alpha;7 II</p>
+          <h3 class="post__title">Datsun Z and Lexus GS on a wet morning</h3>
+          <p class="post__caption">Two silver cars on a wet, grey morning: a Datsun Z and a Lexus GS.</p>
+          <img class="post__photo post__photo--lead" src="blog-photos/2026-06-27-datsun-lexus-01.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="Silver Datsun Z, front three-quarter view, beside a red car" loading="lazy" decoding="async">
+          <div class="post__grid">
+            <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-03.jpg" width="1600" height="1067" alt="Front end of the silver Datsun Z, beaded with water" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-04.jpg" width="1067" height="1600" alt="Silver Datsun Z from the front" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-07.jpg" width="1600" height="1067" alt="Silver Lexus GS, front three-quarter view" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-08.jpg" width="1067" height="1600" alt="Silver Lexus GS from the front" loading="lazy" decoding="async">
+          </div>
+          <details class="post__more">
+            <summary><span class="post__more-show">Show all 13 photos</span><span class="post__more-hide">Show fewer photos</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+            <div class="post__grid">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-02.jpg" width="1600" height="1067" alt="Silver Datsun Z under the trees, beside a red car" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-05.jpg" width="1067" height="1600" alt="Another front view of the silver Datsun Z" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-06.jpg" width="1600" height="1067" alt="Front wheel and fender of the silver Datsun Z" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-09.jpg" width="1600" height="1067" alt="Silver Lexus GS, head-on" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-10.jpg" width="1067" height="1600" alt="Silver Lexus GS from the front, with trees behind it" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-11.jpg" width="1067" height="1600" alt="Front wheel of the silver Lexus GS, next to a stop sign" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-12.jpg" width="1600" height="1067" alt="Silver Lexus GS from a low angle, by a stop sign" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-06-27-datsun-lexus-13.jpg" width="1600" height="1067" alt="Six-spoke wheel and red brake caliper on the silver Lexus GS" loading="lazy" decoding="async">
+            </div>
+          </details>
+        </article>
+
+        <article class="post reveal">
+          <p class="post__date"><time datetime="2026-04-19">Apr 19, 2026</time> &middot; Sony &alpha;6000</p>
+          <h3 class="post__title">Classic BMWs and an Audi R8</h3>
+          <p class="post__caption">Show day under the grandstands: a teal BMW E30, a classic BMW race car in FCP Euro livery, and a white Audi R8.</p>
+          <img class="post__photo post__photo--lead" src="blog-photos/2026-04-19-bmw-r8-01.jpg" width="1600" height="1069" style="--ar: 1.4967" alt="Teal BMW E30, side profile, in front of the grandstands" loading="lazy" decoding="async">
+          <div class="post__grid">
+            <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-10.jpg" width="1550" height="1036" alt="Classic BMW race car, front three-quarter view, with vendor tents behind it" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-08.jpg" width="1059" height="1585" alt="Classic BMW race car in FCP Euro livery, from the front" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-13.jpg" width="1600" height="1069" alt="White Audi R8, rear three-quarter view" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-16.jpg" width="1029" height="1539" alt="White Audi R8 from the front" loading="lazy" decoding="async">
+          </div>
+          <details class="post__more">
+            <summary><span class="post__more-show">Show all 18 photos</span><span class="post__more-hide">Show fewer photos</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+            <div class="post__grid">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-02.jpg" width="1566" height="1047" alt="Teal BMW E30 from a low angle, with vendor tents behind it" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-03.jpg" width="1600" height="1069" alt="Front end of the teal BMW E30" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-04.jpg" width="1038" height="1553" alt="Mesh wheel on the teal BMW E30" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-05.jpg" width="1061" height="1587" alt="Teal BMW E30 from the front" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-06.jpg" width="1510" height="1009" alt="Teal BMW E30, head-on" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-07.jpg" width="1476" height="986" alt="Teal BMW E30, front three-quarter view" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-09.jpg" width="1566" height="1047" alt="Classic BMW race car in FCP Euro livery, head-on" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-11.jpg" width="1576" height="1053" alt="Gold mesh wheel under the flared fender of the classic BMW race car" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-12.jpg" width="1522" height="1017" alt="Rear wheel and flared fender of the classic BMW race car" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-14.jpg" width="1576" height="1053" alt="White Audi R8, side view" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-15.jpg" width="1600" height="1069" alt="Front wheel and headlight of the white Audi R8" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-17.jpg" width="1059" height="1585" alt="Another front view of the white Audi R8" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-19-bmw-r8-18.jpg" width="1565" height="1046" alt="White Audi R8, head-on" loading="lazy" decoding="async">
+            </div>
+          </details>
+        </article>
+
+        <article class="post reveal">
+          <p class="post__date"><time datetime="2026-04-12">Apr 12, 2026</time> &middot; Sony &alpha;6000</p>
+          <h3 class="post__title">Blue M3 and a Lexus GS</h3>
+          <p class="post__caption">A blue BMW M3 on gold wheels and a silver Lexus GS on polished ones.</p>
+          <img class="post__photo post__photo--lead" src="blog-photos/2026-04-12-m3-lexus-06.jpg" width="1600" height="1069" style="--ar: 1.4967" alt="Blue BMW M3, front three-quarter view" loading="lazy" decoding="async">
+          <div class="post__grid">
+            <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-02.jpg" width="1576" height="1053" alt="Blue BMW M3, head-on" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-08.jpg" width="1069" height="1600" alt="Close-up of a gold wheel on the blue BMW M3" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-09.jpg" width="1600" height="1069" alt="Silver Lexus GS in a shopping center parking lot" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-11.jpg" width="997" height="1492" alt="Silver Lexus GS from the front" loading="lazy" decoding="async">
+          </div>
+          <details class="post__more">
+            <summary><span class="post__more-show">Show all 12 photos</span><span class="post__more-hide">Show fewer photos</span><i class="ri-arrow-down-s-line" aria-hidden="true"></i></summary>
+            <div class="post__grid">
+              <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-01.jpg" width="1600" height="1069" alt="Gold wheel and headlight of the blue BMW M3" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-03.jpg" width="1069" height="1600" alt="Front bumper and grille of the blue BMW M3" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-04.jpg" width="1069" height="1600" alt="Another close view of the blue BMW M3 front end" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-05.jpg" width="1600" height="1069" alt="Gold wheel under the front fender of the blue BMW M3" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-07.jpg" width="1600" height="1069" alt="Blue BMW M3 from a low angle" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-10.jpg" width="1600" height="1069" alt="Polished wheel on the silver Lexus GS" loading="lazy" decoding="async">
+              <img class="post__photo" src="blog-photos/2026-04-12-m3-lexus-12.jpg" width="1600" height="1069" alt="Silver Lexus GS, front three-quarter view" loading="lazy" decoding="async">
+            </div>
+          </details>
+        </article>
+
+        <article class="post reveal">
+          <p class="post__date"><time datetime="2025-11-23">Nov 23, 2025</time> &middot; Sony &alpha;6000</p>
+          <h3 class="post__title">Green 350Z</h3>
+          <p class="post__caption">A green Nissan 350Z under a grey November sky.</p>
+          <div class="post__grid">
+            <img class="post__photo" src="blog-photos/2025-11-23-350z-01.jpg" width="1069" height="1600" alt="Green Nissan 350Z from the front" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2025-11-23-350z-02.jpg" width="1069" height="1600" alt="Another front view of the green Nissan 350Z" loading="lazy" decoding="async">
+          </div>
+        </article>
+
+        <article class="post reveal">
+          <p class="post__date"><time datetime="2025-07-19">Jul 19, 2025</time> &middot; Sony &alpha;6000</p>
+          <h3 class="post__title">Honda Civic and a blue BMW</h3>
+          <p class="post__caption">A black Honda Civic with orange accents and a blue BMW on a summer evening.</p>
+          <img class="post__photo post__photo--lead" src="blog-photos/2025-07-19-civic-bmw-03.jpg" width="1600" height="1067" style="--ar: 1.4995" alt="Black Honda Civic parked beside a blue BMW" loading="lazy" decoding="async">
+          <div class="post__grid">
+            <img class="post__photo" src="blog-photos/2025-07-19-civic-bmw-01.jpg" width="1600" height="1067" alt="Black Honda Civic with orange accents, front three-quarter view" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2025-07-19-civic-bmw-02.jpg" width="1600" height="1067" alt="Front wheel and red brake caliper on the black Honda Civic" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2025-07-19-civic-bmw-04.jpg" width="1600" height="1067" alt="Front wheel and fender vents on the blue BMW" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2025-07-19-civic-bmw-05.jpg" width="1600" height="1067" alt="Blue BMW, low front three-quarter view" loading="lazy" decoding="async">
+            <img class="post__photo" src="blog-photos/2025-07-19-civic-bmw-06.jpg" width="1600" height="1067" alt="Blue BMW in front of a white dome" loading="lazy" decoding="async">
+          </div>
+        </article>
 <!-- POSTS:END -->
       </div>
     </div>

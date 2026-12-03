@@ -33,4 +33,5 @@ put your images in this folder, and point the `src` attributes here.
 ## Tips
 
 - Keep files reasonably sized (long edge ~1600px, compressed) so the page loads fast.
+- Full-size exports can go in `originals/`. Git ignores that folder, so they stay on your computer and never get published.
 - Use lowercase, dash-separated names: `2027-05-30-import-alliance-01.jpg`.
