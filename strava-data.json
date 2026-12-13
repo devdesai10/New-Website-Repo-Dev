@@ -1,16 +1,16 @@
 {
-  "name": "Morning Run",
-  "type": "Run",
-  "sport_type": "Run",
-  "distance": 381.8,
-  "moving_time": 987,
+  "name": "Evening Golf",
+  "type": "Golf",
+  "sport_type": "Golf",
+  "distance": 0.0,
+  "moving_time": 1037,
   "total_elevation_gain": 0,
-  "start_date_local": "2026-12-11T10:39:23Z",
-  "id": 21309863577,
-  "average_speed": 0.387,
-  "max_speed": 2.18,
-  "average_heartrate": 89.9,
-  "max_heartrate": 117.0,
+  "start_date_local": "2026-12-12T18:18:37Z",
+  "id": 21325419886,
+  "average_speed": 0.0,
+  "max_speed": 0.0,
+  "average_heartrate": 123.7,
+  "max_heartrate": 144.0,
   "kudos_count": 0,
-  "elapsed_time": 987
+  "elapsed_time": 1037
 }
